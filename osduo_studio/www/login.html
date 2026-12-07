@@ -1,0 +1,23 @@
+{#- Wraps the stock login page. When ls is empty (disabled, kill switch or a render error) every block is upstream's. -#}
+{% extends "frappe/www/login.html" %}
+
+{% block navbar %}{% if not ls %}{{ super() }}{% endif %}{% endblock %}
+
+{% block footer %}{% if not ls %}{{ super() }}{% endif %}{% endblock %}
+
+{% block head_include %}
+{{ super() }}
+{% if ls %}
+<style id="osduo-studio-css">{{ ls.css }}</style>
+{% for href in ls.assets.css %}<link rel="stylesheet" href="{{ href }}">{% endfor %}
+{% endif %}
+{% endblock %}
+
+{% block script %}
+{{ super() }}
+{% if ls %}{% for src in ls.assets.js %}<script src="{{ src }}" defer></script>{% endfor %}{% endif %}
+{% endblock %}
+
+{% block page_content %}
+{% if ls %}{{ ls.before }}{{ super() }}{{ ls.after }}{% else %}{{ super() }}{% endif %}
+{% endblock %}
