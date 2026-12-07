@@ -11,7 +11,7 @@ Thanks for helping. New layouts, translations, plugins, bug reports and fixes ar
 
 ```bash
 cd frappe-bench
-bench get-app https://github.com/devosduotech/osduo_studio --branch main
+bench get-app https://github.com/devosduotech/osduo_studio --branch develop
 bench --site dev.localhost install-app osduo_studio
 cd apps/osduo_studio
 pre-commit install
@@ -26,7 +26,7 @@ bench --site dev.localhost run-tests --app osduo_studio
 
 ## Rules for changes
 
-- Target the `main` branch.
+- Target `develop`. The `version-15` and `version-16` branches are for releases.
 - The code must work on **Frappe v15 and v16** and stay **Python 3.10 compatible**. Put anything version-specific in `osduo_studio/compat.py`. CI runs every test on both versions; a pull request is merged only when both pass.
 - Never copy Frappe's login form. Layouts wrap it via `{{ login_form }}`, so upstream fixes keep flowing in.
 - Escape anything that is not trusted HTML. Frappe's Jinja does not auto-escape.
@@ -45,8 +45,9 @@ Add `osduo_studio/translations/<language>.csv` with `source,translation,context`
 
 For maintainers:
 
-1. Open a `chore: Release vX.Y.Z` PR into `main` that bumps `__version__` in `osduo_studio/__init__.py` and dates the CHANGELOG entry. Merge it once CI passes.
-2. Publish the GitHub release `vX.Y.Z` on that commit.
+1. Open a `chore: Release vX.Y.Z` PR into `develop` that bumps `__version__` in `osduo_studio/__init__.py` and dates the CHANGELOG entry. Merge it once CI passes.
+2. Fast-forward `version-15` and `version-16` to the release commit.
+3. Publish the GitHub release `vX.Y.Z` on that commit.
 
 Once OSDuo Studio is registered with the [Frappe Marketplace](https://github.com/frappe/marketplace), configure `MARKETPLACE_FORK` (a fork in `owner/repo` format) and `MARKETPLACE_PR_TOKEN` (a classic token with `public_repo` access). The publish workflow can then open a registry PR when a GitHub release is published, or be run manually from Actions.
 

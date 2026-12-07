@@ -132,7 +132,7 @@
    "label": "Show Powered By"
   },
   {
-   "default": "OSDuo Tech",
+    "default": "OSDuo Tech LLP",
    "depends_on": "show_powered_by",
    "fieldname": "powered_by_text",
    "fieldtype": "Data",

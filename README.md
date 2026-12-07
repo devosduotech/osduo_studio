@@ -53,10 +53,10 @@ OSDuo Studio replaces all of that with one installable app:
 
 ## Compatibility
 
-| Frappe / ERPNext | Python |
-|---|---|
-| v16 | 3.14 |
-| v15 | 3.10+ |
+| Frappe / ERPNext | Branch | Python |
+|---|---|---|
+| v16 | `version-16` | 3.14 |
+| v15 | `version-15` | 3.10+ |
 
 ERPNext and HRMS are optional — OSDuo Studio only requires Frappe.
 
@@ -65,7 +65,8 @@ ERPNext and HRMS are optional — OSDuo Studio only requires Frappe.
 ### With bench
 
 ```bash
-bench get-app https://github.com/devosduotech/osduo_studio --branch main
+# Use version-15 instead for a Frappe v15 bench.
+bench get-app https://github.com/devosduotech/osduo_studio --branch version-16
 bench --site your-site.com install-app osduo_studio
 ```
 
@@ -74,7 +75,7 @@ bench --site your-site.com install-app osduo_studio
 Install directly from GitHub. Pilot benches run Frappe v16 or later.
 
 ```bash
-pilot -b your-bench get-app https://github.com/devosduotech/osduo_studio --branch main
+pilot -b your-bench get-app https://github.com/devosduotech/osduo_studio --branch version-16
 pilot -b your-bench install-app your-site.com osduo_studio
 ```
 
@@ -172,7 +173,7 @@ See [CHANGELOG.md](CHANGELOG.md) for what each release contains.
 
 ```bash
 cd frappe-bench
-bench get-app https://github.com/devosduotech/osduo_studio --branch main
+bench get-app https://github.com/devosduotech/osduo_studio --branch develop
 bench --site dev.localhost install-app osduo_studio
 
 cd apps/osduo_studio

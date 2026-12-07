@@ -10,7 +10,7 @@ class TestOSDuoStudioSettings(IntegrationTestCase):
 	def test_install_defaults(self):
 		settings = self.get_settings()
 		self.assertEqual(settings.active_layout, "split_hero")
-		self.assertEqual(settings.powered_by_text, "OSDuo Tech")
+		self.assertEqual(settings.powered_by_text, "OSDuo Tech LLP")
 		self.assertEqual(settings.powered_by_url, "https://www.osduotech.com")
 		self.assertEqual(settings.show_versions, 0)
 

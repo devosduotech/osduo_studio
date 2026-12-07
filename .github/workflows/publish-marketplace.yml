@@ -14,7 +14,7 @@ name: Publish to Frappe Marketplace
 #   secrets.MARKETPLACE_PR_TOKEN  classic PAT with `public_repo`, owned by the fork's owner
 #   vars.MARKETPLACE_FORK         marketplace fork in owner/repo format
 #
-# The released commit must already be on main.
+# The released commit must already be on version-16.
 
 on:
   release:
@@ -22,7 +22,7 @@ on:
   workflow_dispatch:
     inputs:
       ref:
-        description: Tag or commit to advertise (default the head of main)
+        description: Tag or commit to advertise (default the head of version-16)
         required: false
 
 permissions:
@@ -34,7 +34,7 @@ concurrency:
 
 env:
   APP: osduo_studio
-  BRANCH: main
+  BRANCH: version-16
   CHANNEL: stable
   UPSTREAM: frappe/marketplace
   FORK: ${{ vars.MARKETPLACE_FORK }}
@@ -47,7 +47,7 @@ jobs:
       - name: Check out the app
         uses: actions/checkout@v6
         with:
-          ref: ${{ github.event.release.tag_name || inputs.ref || 'main' }}
+          ref: ${{ github.event.release.tag_name || inputs.ref || 'version-16' }}
           fetch-depth: 0
           path: app
           persist-credentials: false

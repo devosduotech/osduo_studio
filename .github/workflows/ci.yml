@@ -3,7 +3,9 @@ name: CI
 on:
   push:
     branches:
-      - main
+      - develop
+      - version-15
+      - version-16
   pull_request:
   schedule:
     # Weekly run catches upstream login template changes early
