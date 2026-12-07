@@ -56,7 +56,7 @@ OSDuo Studio replaces all of that with one installable app:
 | Frappe / ERPNext | Branch | Python |
 |---|---|---|
 | v16 | `version-16` | 3.14 |
-| v15 | `version-15` | 3.10+ |
+| v15 | `version-15` | 3.11+ for current Frappe v15 releases |
 
 ERPNext and HRMS are optional — OSDuo Studio only requires Frappe.
 
