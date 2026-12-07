@@ -5,7 +5,7 @@ All notable changes to OSDuo Studio are listed here, followed by the original Lo
 ## Unreleased
 
 - Rebranded the app as OSDuo Studio (`osduo_studio`), maintained by OSDuo Tech.
-- Renamed the public plugin module and hooks to `osduo_studio.api` and `osduo_studio_*`. Existing Login Studio sites and plugins need a planned switch; see the [installation notes](README.md#moving-from-login-studio).
+- Renamed the public plugin module and hooks to `osduo_studio.api` and `osduo_studio_*`.
 
 ## [0.1.2] - 2026-11-20
 

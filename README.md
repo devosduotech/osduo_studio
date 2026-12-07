@@ -81,10 +81,6 @@ pilot -b your-bench install-app your-site.com osduo_studio
 
 Then open **OSDuo Studio** from the apps screen (or **OSDuo Studio Settings** in Desk), choose a layout and set your branding.
 
-### Moving from Login Studio
-
-Frappe treats `osduo_studio` as a different app, not an in-place update to `login_studio`. Before switching an existing site, back up the site and export custom layouts and settings. Do not install both apps on the same site: they share the `Login Layout` DocType and override the same `/login` page. Test the switch on a staging copy, and update any plugins to use the new `osduo_studio` imports and hook names.
-
 ### Updating
 
 ```bash
