@@ -45,9 +45,9 @@ Add `osduo_studio/translations/<language>.csv` with `source,translation,context`
 
 For maintainers:
 
-1. Open a `chore: Release vX.Y.Z` PR into `develop` that bumps `__version__` in `osduo_studio/__init__.py` and dates the CHANGELOG entry. Merge it once CI passes.
-2. Fast-forward `version-15` and `version-16` to the release commit.
-3. Publish the GitHub release `vX.Y.Z` on that commit.
+1. Open a release PR into `develop` that bumps the package version in `osduo_studio/__init__.py` and updates the changelog. Merge it once CI passes.
+2. Promote the release commit to the matching Frappe version branch.
+3. Publish a GitHub release using a tag that starts with the Frappe major version: `v15.X.Y` for `version-15` or `v16.X.Y` for `version-16`.
 
 Once OSDuo Studio is registered with the [Frappe Marketplace](https://github.com/frappe/marketplace), configure `MARKETPLACE_FORK` (a fork in `owner/repo` format) and `MARKETPLACE_PR_TOKEN` (a classic token with `public_repo` access). The publish workflow can then open a registry PR when a GitHub release is published, or be run manually from Actions.
 

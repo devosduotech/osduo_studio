@@ -193,7 +193,7 @@ Please do not report security issues in public issues. See [SECURITY.md](SECURIT
 
 ## License
 
-[MIT](LICENSE). OSDuo Studio is maintained by [OSDuo Tech](https://www.osduotech.com) and based on [Login Studio](https://github.com/thinkspedia/login_studio) by Thinkspedia.
+[MIT](LICENSE). OSDuo Studio is maintained by [OSDuo Tech](https://www.osduotech.com).
 
 ### Third-party fonts
 

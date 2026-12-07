@@ -1,5 +1,4 @@
-// Copyright (c) 2026, Thinkspedia and contributors
-// For license information, please see license.txt
+// SPDX-License-Identifier: MIT
 
 frappe.ui.form.on("OSDuo Studio Settings", {
 	refresh(frm) {
