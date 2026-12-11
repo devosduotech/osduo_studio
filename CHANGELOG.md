@@ -5,6 +5,8 @@ All notable changes to OSDuo Studio are listed here.
 ## Unreleased
 
 - Show the logo, Brand Name, and Tagline above the stock sign-in heading in Corporate Sidebar and Glass. Choose Left, Center, or Right for the sign-in logo under Branding.
+- Keep Corporate Sidebar's brand text in the sign-in panel only, with a larger Brand Name.
+- Keep Corporate Sidebar and Glass as the only Standard presets. Migration preserves existing Custom and Plugin layouts and archives customer-authored revisions of retired presets.
 
 ## 1.0.0
 

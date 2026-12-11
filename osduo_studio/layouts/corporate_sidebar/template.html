@@ -15,15 +15,11 @@
 	</section>
 	<aside class="ls-sidebar__hero">
 		{{ ls_background(configurable=true) }}
+		{% if ls.slots.hero or ls.versions %}
 		<div class="ls-sidebar__hero-inner">
-			{% if ls.brand.tagline %}
-			<p class="ls-sidebar__eyebrow">{{ ls.brand.name }}</p>
-			<h1 class="ls-sidebar__headline">{{ ls.brand.tagline }}</h1>
-			{% else %}
-			<h1 class="ls-sidebar__headline">{{ ls.brand.name }}</h1>
-			{% endif %}
 			{{ ls_slot("hero") }}
 			{% if ls.versions %}<div class="ls-sidebar__versions">{{ ls_versions() }}</div>{% endif %}
 		</div>
+		{% endif %}
 	</aside>
 </div>

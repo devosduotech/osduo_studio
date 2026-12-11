@@ -86,6 +86,14 @@ In **OSDuo Studio Settings → Branding**, set **Brand Name**, **Tagline**, and 
 
 On existing sites, run `bench --site <site> migrate` after updating to add **Logo Position** and refresh the shipped templates. Published overrides keep their own templates.
 
+Corporate Sidebar shows Brand Name and Tagline only above the sign-in heading, not over the artwork. The Brand Name uses a larger font than the sign-in heading.
+
+## Retired Standard layouts
+
+Corporate Sidebar and Glass are the only shipped presets. Back up the site before running `bench --site <site> migrate`. Migration removes the six earlier Standard presets but keeps existing Custom and Plugin layouts. A published customization on a retired preset stays available as a Custom layout under the same name, so an active customization stays active. Distinct saved drafts and previous revisions become disabled Custom layouts that can still be edited and previewed.
+
+If an active preset is removed, the site switches to Corporate Sidebar, or Glass if Corporate Sidebar is disabled. If both are disabled, it restores the stock Frappe login.
+
 ## Configuring login artwork
 
 In **OSDuo Studio Settings → Branding**, upload a **Background Image**, then choose **Image Fit** for Corporate Sidebar or Glass:

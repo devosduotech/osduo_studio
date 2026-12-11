@@ -32,7 +32,7 @@ class TestCustomLayouts(IntegrationTestCase):
 		frappe.form_dict.pop("layout", None)
 		settings = frappe.get_single("OSDuo Studio Settings")
 		if settings.active_layout == COPY or settings.custom_css:
-			settings.active_layout = "split_hero"
+			settings.active_layout = "corporate_sidebar"
 			settings.custom_css = ""
 			settings.save()
 		if frappe.db.exists("Login Layout", COPY):
@@ -50,14 +50,14 @@ class TestCustomLayouts(IntegrationTestCase):
 		)
 
 	def test_duplicate_creates_editable_custom_copy(self):
-		name = duplicate_layout("split_hero", COPY, "My Split")
+		name = duplicate_layout("corporate_sidebar", COPY, "My Corporate Sidebar")
 		copy = frappe.get_doc("Login Layout", name)
 		self.assertEqual(copy.source, "Custom")
 		self.assertIsNone(copy.source_app)
-		self.assertEqual(copy.based_on, "split_hero")
-		self.assertEqual(copy.template, frappe.db.get_value("Login Layout", "split_hero", "template"))
+		self.assertEqual(copy.based_on, "corporate_sidebar")
+		self.assertEqual(copy.template, frappe.db.get_value("Login Layout", "corporate_sidebar", "template"))
 
-		copy.css += "\n.ls-split { outline: 1px solid red; }"
+		copy.css += "\n.ls-sidebar { outline: 1px solid red; }"
 		copy.save()
 
 	def test_layouts_made_in_desk_are_always_custom(self):
@@ -109,13 +109,13 @@ class TestCustomLayouts(IntegrationTestCase):
 		self.assertRaises(frappe.ValidationError, frappe.delete_doc, "Login Layout", COPY)
 
 	def test_standard_layout_cannot_be_deleted(self):
-		self.assertRaises(frappe.ValidationError, frappe.delete_doc, "Login Layout", "minimal")
+		self.assertRaises(frappe.ValidationError, frappe.delete_doc, "Login Layout", "glass")
 
 	def test_custom_css_is_appended_and_checked(self):
 		settings = frappe.get_single("OSDuo Studio Settings")
 		settings.custom_css = ".ls-root { letter-spacing: 0.01em; }"
 		settings.save()
-		css = render.build_css(settings, frappe.get_doc("Login Layout", "split_hero"))
+		css = render.build_css(settings, frappe.get_doc("Login Layout", "corporate_sidebar"))
 		self.assertTrue(css.rstrip().endswith(".ls-root { letter-spacing: 0.01em; }"))
 
 		settings.custom_css = "</style><script>x()</script>"
@@ -124,7 +124,7 @@ class TestCustomLayouts(IntegrationTestCase):
 	def test_css_cannot_close_style_tag_even_if_stored(self):
 		settings = frappe.get_single("OSDuo Studio Settings")
 		settings.custom_css = "a{}</style><script>x()</script>"
-		css = render.build_css(settings, frappe.get_doc("Login Layout", "split_hero"))
+		css = render.build_css(settings, frappe.get_doc("Login Layout", "corporate_sidebar"))
 		self.assertNotIn("</style", css)
 
 
@@ -136,7 +136,7 @@ class TestPreviewPage(IntegrationTestCase):
 
 	def test_guest_cannot_preview(self):
 		frappe.set_user("Guest")
-		frappe.form_dict.layout = "split_hero"
+		frappe.form_dict.layout = "corporate_sidebar"
 		self.assertRaises(frappe.PermissionError, load_preview_module().get_context, frappe._dict())
 
 	def test_preview_renders_any_layout_even_when_disabled(self):
@@ -165,7 +165,7 @@ class TestPreviewPage(IntegrationTestCase):
 class TestStandardLayoutRevisions(IntegrationTestCase):
 	def setUp(self):
 		frappe.set_user("Administrator")
-		self.name = "split_hero"
+		self.name = "corporate_sidebar"
 		self.layout = frappe.get_doc("Login Layout", self.name)
 		self.original = {field: self.layout.get(field) for field in DRAFT_FIELDS + REVISION_FIELDS}
 		self.settings = frappe.get_single("OSDuo Studio Settings")
@@ -198,7 +198,7 @@ class TestStandardLayoutRevisions(IntegrationTestCase):
 		page = render.build_page(self.settings, self.layout)
 		self.assertIn("Site override", page["before"])
 		self.assertIn(".probe { color: red; }", page["css"])
-		self.assertIn("ls-split", self.layout.template)
+		self.assertIn("ls-sidebar", self.layout.template)
 		self.assertEqual(self.layout.draft_template, self.layout.published_template)
 
 	def test_reset_and_rollback_keep_one_previous_revision(self):

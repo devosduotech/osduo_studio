@@ -49,7 +49,7 @@ class TestPluginHooks(IntegrationTestCase):
 		for path in ("broken_hook",):
 			frappe.cache.delete_value(f"osduo_studio:hook_error:{__name__}.{path}")
 		self.settings = frappe.get_single("OSDuo Studio Settings")
-		self.layout = frappe.get_doc("Login Layout", "split_hero")
+		self.layout = frappe.get_doc("Login Layout", "corporate_sidebar")
 
 	def render_page(self):
 		return render.build_page(self.settings, self.layout)
@@ -126,7 +126,7 @@ class TestPluginHooks(IntegrationTestCase):
 
 	def test_public_api(self):
 		self.assertEqual(api.SLOT_NAMES, ("hero", "above_form", "below_form", "footer"))
-		page = api.render_layout("minimal")
+		page = api.render_layout("glass")
 		self.assertEqual(set(page), {"before", "after", "css", "assets"})
 		self.assertIn("brand", api.get_layout_context())
 
@@ -139,8 +139,8 @@ class TestExamplePlugin(IntegrationTestCase):
 	def tearDown(self):
 		sync_layouts(EXAMPLE_APP)
 		settings = frappe.get_single("OSDuo Studio Settings")
-		if settings.active_layout != "split_hero":
-			settings.active_layout = "split_hero"
+		if settings.active_layout != "corporate_sidebar":
+			settings.active_layout = "corporate_sidebar"
 			settings.save()
 
 	def test_layout_is_synced_as_plugin(self):
@@ -164,4 +164,6 @@ class TestExamplePlugin(IntegrationTestCase):
 		frappe.db.set_single_value("OSDuo Studio Settings", "active_layout", "lspe_aurora")
 		remove_app_layouts(EXAMPLE_APP)
 		self.assertFalse(frappe.db.exists("Login Layout", "lspe_aurora"))
-		self.assertEqual(frappe.db.get_single_value("OSDuo Studio Settings", "active_layout"), "split_hero")
+		self.assertEqual(
+			frappe.db.get_single_value("OSDuo Studio Settings", "active_layout"), "corporate_sidebar"
+		)

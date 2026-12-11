@@ -13,7 +13,20 @@ with sync_playwright() as playwright:
 		try:
 			response = page.goto(f"{BASE_URL}/login", wait_until="domcontentloaded")
 			assert response and response.ok, f"Login request failed at {width}px"
-			expect(page.locator(".ls-root.ls-portal")).to_be_visible()
+			expect(page.locator(".ls-root.ls-sidebar")).to_be_visible()
+			name = page.locator(".ls-sidebar__form .ls-signin-brand__name")
+			heading = page.locator(".for-login .page-card-head h4").first
+			expect(name).to_have_text("Browser Test Brand")
+			expect(page.locator(".ls-sidebar__form .ls-signin-brand__tagline")).to_have_text(
+				"Browser test tagline"
+			)
+			expect(page.locator(".ls-sidebar__hero")).not_to_contain_text("Browser Test Brand")
+			expect(page.locator(".ls-sidebar__hero")).not_to_contain_text("Browser test tagline")
+			expect(heading).to_be_visible()
+			assert name.bounding_box()["y"] < heading.bounding_box()["y"]
+			assert name.evaluate("(el) => parseFloat(getComputedStyle(el).fontSize)") > heading.evaluate(
+				"(el) => parseFloat(getComputedStyle(el).fontSize)"
+			)
 			expect(page.locator("#login_email")).to_be_visible()
 			expect(page.locator("#login_password")).to_be_visible()
 			assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width

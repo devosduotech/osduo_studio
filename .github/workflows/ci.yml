@@ -133,7 +133,8 @@ jobs:
         run: |
           pip install playwright
           python -m playwright install --with-deps chromium
-          bench --site test_site execute frappe.db.set_single_value --args '["OSDuo Studio Settings","active_layout","service_portal"]'
+          bench --site test_site execute frappe.db.set_single_value --args '["OSDuo Studio Settings","active_layout","corporate_sidebar"]'
+          bench --site test_site execute frappe.db.set_single_value --args '["OSDuo Studio Settings",{"brand_name":"Browser Test Brand","tagline":"Browser test tagline"}]'
           bench --site test_site execute frappe.db.set_single_value --args '["OSDuo Studio Settings","enabled",1]'
           bench --site test_site serve --port 8000 --noreload > /tmp/osduo-login-server.log 2>&1 &
           server=$!

@@ -21,7 +21,7 @@ my_app/login_layouts/my_app_harbor/
 └── style.css
 ```
 
-- Layouts are synced when your app is installed and on every `bench migrate`, and removed when your app is uninstalled. If one of them was the active layout, the site falls back to Split Hero.
+- Layouts are synced when your app is installed and on every `bench migrate`, and removed when your app is uninstalled. If one was active, the site falls back to Corporate Sidebar, Glass if Corporate Sidebar is disabled, or the stock login if both are disabled.
 - They show up as **Plugin** layouts: read-only in Desk, but users can duplicate them.
 - **Prefix layout names with your app name.** A name that is already taken by another app or a user's custom layout is skipped, with an Error Log entry.
 - Folders outside your app package are refused.

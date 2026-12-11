@@ -11,7 +11,7 @@ Pick a layout, apply your brand, edit HTML/CSS live — no `bench build`, no for
 ![ERPNext](https://img.shields.io/badge/ERPNext-v15%20%7C%20v16-0089FF)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB)
 
-<img src="docs/images/layout-split_hero.webp" alt="OSDuo Studio, Split Hero layout" width="860">
+<img src="docs/images/layout-corporate_sidebar.webp" alt="OSDuo Studio, Corporate Sidebar layout" width="860">
 
 </div>
 
@@ -30,7 +30,7 @@ OSDuo Studio replaces all of that with one installable app:
 
 | | |
 |---|---|
-| **Predefined layouts** | Split Hero, Centered Card, Glass, Minimal, Corporate Sidebar, Service Portal, Editorial, High Contrast — mobile-first and responsive from 320 px up |
+| **Standard layouts** | Corporate Sidebar and Glass — responsive from 320 px up |
 | **Branding** | Logo, brand name, tagline, background image, primary / secondary / accent colors, fonts, corner radius |
 | **Artwork controls** | Corporate Sidebar and Glass support centered or focal-point cropping and a full-image mode over the brand gradient |
 | **Powered by** | Configurable text and URL, show or hide |
@@ -44,13 +44,9 @@ OSDuo Studio replaces all of that with one installable app:
 
 ## Layouts
 
-| Split Hero | Centered Card | Glass |
-|---|---|---|
-| <img src="docs/images/layout-split_hero.webp" alt="Split Hero" width="280"> | <img src="docs/images/layout-centered_card.webp" alt="Centered Card" width="280"> | <img src="docs/images/layout-glass.webp" alt="Glass" width="280"> |
-
-| Minimal | Corporate Sidebar | Split Hero on a phone |
-|---|---|---|
-| <img src="docs/images/layout-minimal.webp" alt="Minimal" width="280"> | <img src="docs/images/layout-corporate_sidebar.webp" alt="Corporate Sidebar" width="280"> | <img src="docs/images/layout-split_hero-mobile.webp" alt="Split Hero at 375 px" width="140"> |
+| Corporate Sidebar | Glass |
+|---|---|
+| <img src="docs/images/layout-corporate_sidebar.webp" alt="Corporate Sidebar" width="420"> | <img src="docs/images/layout-glass.webp" alt="Glass" width="420"> |
 
 ## Compatibility
 
@@ -163,7 +159,7 @@ The plugin guide is in [docs/plugins.md](docs/plugins.md), with a working exampl
 
 ## Roadmap
 
-- [x] Five predefined layouts, branding, typography, Powered by, app versions
+- [x] Corporate Sidebar and Glass layouts, branding, typography, Powered by, app versions
 - [x] Custom layouts with save-time checks and live preview
 - [x] Plugin API and example plugin
 - [x] Language switcher, Indonesian translation, right-to-left support

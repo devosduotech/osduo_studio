@@ -4,6 +4,7 @@ import frappe
 from frappe.translate import get_all_translations
 
 from osduo_studio import render
+from osduo_studio.layouts import get_standard_layout_names
 from osduo_studio.tests.utils import IntegrationTestCase
 
 
@@ -30,7 +31,7 @@ class TestLanguageSwitcher(IntegrationTestCase):
 	def test_off_by_default(self):
 		self.assertEqual(render.get_switcher_languages(self.settings, "en"), [])
 		ls = render.build_layout_context(self.settings)
-		html = render.render_layout(frappe.get_doc("Login Layout", "split_hero").template, ls)
+		html = render.render_layout(frappe.get_doc("Login Layout", "corporate_sidebar").template, ls)
 		self.assertNotIn("ls-lang", html)
 
 	def test_languages_in_configured_order_with_current(self):
@@ -56,7 +57,7 @@ class TestLanguageSwitcher(IntegrationTestCase):
 	def test_every_standard_layout_shows_the_switcher(self):
 		self.enable_switcher("en", "id")
 		ls = render.build_layout_context(self.settings)
-		for name in ("split_hero", "centered_card", "glass", "minimal", "corporate_sidebar"):
+		for name in get_standard_layout_names():
 			with self.subTest(layout=name):
 				html = render.render_layout(frappe.get_doc("Login Layout", name).template, ls)
 				self.assertIn('<nav class="ls-lang"', html)

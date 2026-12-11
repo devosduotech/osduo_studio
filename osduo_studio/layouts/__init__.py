@@ -98,11 +98,11 @@ def sync_standard_layouts() -> None:
 
 def remove_app_layouts(app: str) -> None:
 	"""Delete the Plugin layouts an app shipped; fall back to the default layout if one was active."""
-	from osduo_studio.install import DEFAULT_LAYOUT
+	from osduo_studio.install import SETTINGS, reset_active_layout
 
 	names = frappe.get_all("Login Layout", filters={"source": "Plugin", "source_app": app}, pluck="name")
-	if frappe.db.get_single_value("OSDuo Studio Settings", "active_layout") in names:
-		frappe.db.set_single_value("OSDuo Studio Settings", "active_layout", DEFAULT_LAYOUT)
+	if frappe.db.get_single_value(SETTINGS, "active_layout") in names:
+		reset_active_layout()
 	for name in names:
 		doc = frappe.get_doc("Login Layout", name)
 		doc.flags.from_file_sync = True

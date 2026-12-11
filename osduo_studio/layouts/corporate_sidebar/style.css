@@ -21,6 +21,9 @@
 	flex-direction: column;
 	justify-content: center;
 }
+.ls-sidebar__form .ls-signin-brand__name {
+	font-size: clamp(2rem, 4vw, 2.5rem);
+}
 
 .ls-sidebar__footer {
 	display: flex;
@@ -58,25 +61,8 @@
 	padding: clamp(1.5rem, 4vw, 3rem);
 	overflow-wrap: anywhere;
 }
-.ls-sidebar__eyebrow {
-	margin: 0 0 1rem;
-	font-size: 0.8125rem;
-	font-weight: 600;
-	letter-spacing: 0.14em;
-	text-transform: uppercase;
-	opacity: 0.85;
-}
-.ls-sidebar__headline {
-	margin: 0;
-	max-width: 18ch;
-	font-size: clamp(2rem, 3.4vw, 3.5rem);
-	font-weight: 600;
-	line-height: 1.1;
-	letter-spacing: -0.02em;
-	color: inherit;
-}
-.ls-sidebar__versions {
-	margin-top: 2rem;
+.ls-sidebar__hero-inner .ls-slot--hero + .ls-sidebar__versions {
+	margin-block-start: 2rem;
 }
 
 @media (min-width: 576px) {

@@ -50,10 +50,10 @@ class TestRender(IntegrationTestCase):
 		frappe.clear_document_cache("Login Layout", TEST_LAYOUT)
 
 	def test_renders_active_layout_around_the_form(self):
-		self.update_settings(enabled=1, active_layout="split_hero", brand_name="Acme")
+		self.update_settings(enabled=1, active_layout="corporate_sidebar", brand_name="Acme")
 		ls = render.get_page_context(frappe._dict(logo="/files/logo.png"))
 		self.assertIsNotNone(ls)
-		self.assertIn("ls-split", ls["before"])
+		self.assertIn("ls-sidebar", ls["before"])
 		self.assertIn("Acme", ls["before"])
 		self.assertNotIn(render.FORM_TOKEN, ls["before"] + ls["after"])
 		self.assertIn("--ls-primary", ls["css"])
@@ -64,7 +64,7 @@ class TestRender(IntegrationTestCase):
 		self.assertIsNone(render.get_page_context(frappe._dict()))
 
 	def test_site_config_kill_switch(self):
-		self.update_settings(enabled=1, active_layout="split_hero")
+		self.update_settings(enabled=1, active_layout="corporate_sidebar")
 		frappe.local.conf.osduo_studio_disabled = 1
 		self.assertIsNone(render.get_page_context(frappe._dict()))
 
@@ -74,13 +74,13 @@ class TestRender(IntegrationTestCase):
 		settings.brand_name = "<script>x()</script>"
 		settings.tagline = '"><img src=x onerror=y()>'
 		ls = render.build_layout_context(settings)
-		html = render.render_layout(frappe.get_doc("Login Layout", "split_hero").template, ls)
+		html = render.render_layout(frappe.get_doc("Login Layout", "corporate_sidebar").template, ls)
 		self.assertNotIn("<script>x()", html)
 		self.assertIn("&lt;script&gt;", html)
 		self.assertNotIn("<img src=x", html)
 
 	def test_powered_by_and_versions_follow_settings(self):
-		self.update_settings(enabled=1, active_layout="split_hero", show_powered_by=1, show_versions=0)
+		self.update_settings(enabled=1, active_layout="corporate_sidebar", show_powered_by=1, show_versions=0)
 		html = str(render.get_page_context(frappe._dict())["after"])
 		self.assertIn("ls-powered-by", html)
 		self.assertNotIn("ls-versions", html)
@@ -101,7 +101,7 @@ class TestRender(IntegrationTestCase):
 		self.use_custom_layout("{# login_form #}<div>no form</div>")
 		self.assertIsNone(render.get_page_context(frappe._dict()))
 
-		self.update_settings(active_layout="split_hero")
+		self.update_settings(active_layout="corporate_sidebar")
 		frappe.delete_doc("Login Layout", TEST_LAYOUT, force=True)
 		self.use_custom_layout("{{ login_form }}{{ login_form }}")
 		self.assertIsNone(render.get_page_context(frappe._dict()))
@@ -114,7 +114,7 @@ class TestRender(IntegrationTestCase):
 class TestLayouts(IntegrationTestCase):
 	def test_standard_layouts_are_synced(self):
 		names = get_standard_layout_names()
-		self.assertIn("split_hero", names)
+		self.assertEqual(names, ["corporate_sidebar", "glass"])
 		sync_standard_layouts()
 		for name in names:
 			self.assertEqual(frappe.db.get_value("Login Layout", name, "source"), "Standard")
@@ -135,7 +135,7 @@ class TestLayouts(IntegrationTestCase):
 
 	def test_font_settings_set_css_variables(self):
 		settings = frappe.get_single("OSDuo Studio Settings")
-		layout = frappe.get_doc("Login Layout", "split_hero")
+		layout = frappe.get_doc("Login Layout", "corporate_sidebar")
 		settings.font_family = "System UI"
 		settings.heading_font = "Source Serif"
 		css = render.build_css(settings, layout)
@@ -176,6 +176,9 @@ class TestLayouts(IntegrationTestCase):
 				self.assertLess(before.index("Acme &amp; Co"), before.index("ls-signin-brand__tagline"))
 				self.assertIn("People &lt; Productivity", before)
 				self.assertNotIn("ls-signin-brand", page["after"])
+				if name == "corporate_sidebar":
+					self.assertNotIn("Acme &amp; Co", page["after"])
+					self.assertNotIn("People &lt; Productivity", page["after"])
 
 				html = render.render_layout(
 					layout.template, render.build_layout_context(settings), enforce_html=True
@@ -197,18 +200,13 @@ class TestLayouts(IntegrationTestCase):
 		settings.background_image = "/files/test-artwork.png"
 		settings.image_fit = "Show Full Image"
 		settings.custom_css = ".ls-root { color: navy; }"
-		for name, configurable in (
-			("corporate_sidebar", True),
-			("glass", True),
-			("centered_card", False),
-			("split_hero", False),
-		):
+		for name in get_standard_layout_names():
 			with self.subTest(layout=name):
 				layout = frappe.get_doc("Login Layout", name)
 				page = render.build_page(settings, layout)
 				markup = page["before"] + page["after"]
 				self.assertIn("/files/test-artwork.png", markup)
-				self.assertEqual("ls-bg--configurable" in markup, configurable)
+				self.assertIn("ls-bg--configurable", markup)
 				self.assertTrue(page["css"].endswith(settings.custom_css))
 
 				settings.background_image = None
@@ -218,14 +216,19 @@ class TestLayouts(IntegrationTestCase):
 				self.assertNotIn("ls-bg--photo", markup)
 				settings.background_image = "/files/test-artwork.png"
 
+		ls = render.build_layout_context(settings)
+		self.assertNotIn(
+			"ls-bg--configurable", render.render_layout("{{ ls_background() }}{{ login_form }}", ls)
+		)
+
 	def test_sync_keeps_enabled_flag(self):
-		frappe.db.set_value("Login Layout", "split_hero", "enabled", 0)
+		frappe.db.set_value("Login Layout", "corporate_sidebar", "enabled", 0)
 		sync_standard_layouts()
-		self.assertEqual(frappe.db.get_value("Login Layout", "split_hero", "enabled"), 0)
-		frappe.db.set_value("Login Layout", "split_hero", "enabled", 1)
+		self.assertEqual(frappe.db.get_value("Login Layout", "corporate_sidebar", "enabled"), 0)
+		frappe.db.set_value("Login Layout", "corporate_sidebar", "enabled", 1)
 
 	def test_standard_layout_cannot_be_edited(self):
-		layout = frappe.get_doc("Login Layout", "split_hero")
+		layout = frappe.get_doc("Login Layout", "corporate_sidebar")
 		layout.template = layout.template + "<p>changed</p>"
 		self.assertRaises(frappe.ValidationError, layout.save)
 

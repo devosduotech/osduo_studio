@@ -10,7 +10,7 @@ class TestOSDuoStudioSettings(IntegrationTestCase):
 
 	def test_install_defaults(self):
 		settings = self.get_settings()
-		self.assertEqual(settings.active_layout, "split_hero")
+		self.assertEqual(settings.active_layout, "corporate_sidebar")
 		self.assertEqual(settings.powered_by_text, "OSDuo Tech LLP")
 		self.assertEqual(settings.powered_by_url, "https://www.osduotech.com")
 		self.assertEqual(settings.show_versions, 0)
@@ -66,11 +66,11 @@ class TestOSDuoStudioSettings(IntegrationTestCase):
 				self.assertRaises(frappe.ValidationError, settings.validate)
 
 	def test_rejects_disabled_active_layout(self):
-		frappe.db.set_value("Login Layout", "split_hero", "enabled", 0)
+		frappe.db.set_value("Login Layout", "corporate_sidebar", "enabled", 0)
 		try:
 			settings = self.get_settings()
 			settings.enabled = 1
-			settings.active_layout = "split_hero"
+			settings.active_layout = "corporate_sidebar"
 			self.assertRaises(frappe.ValidationError, settings.save)
 		finally:
-			frappe.db.set_value("Login Layout", "split_hero", "enabled", 1)
+			frappe.db.set_value("Login Layout", "corporate_sidebar", "enabled", 1)
