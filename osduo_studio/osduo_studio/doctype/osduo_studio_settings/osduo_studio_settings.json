@@ -13,6 +13,7 @@
   "tagline",
   "column_break_branding",
   "logo",
+  "logo_position",
   "background_image",
   "image_fit",
   "focal_point",
@@ -81,6 +82,14 @@
    "fieldname": "logo",
    "fieldtype": "Attach Image",
    "label": "Logo"
+  },
+  {
+   "default": "Center",
+   "description": "Aligns the sign-in logo in Corporate Sidebar and Glass, including when the site uses its fallback logo.",
+   "fieldname": "logo_position",
+   "fieldtype": "Select",
+   "label": "Logo Position",
+   "options": "Left\nCenter\nRight"
   },
   {
    "description": "Leave empty to use the built-in illustration.",

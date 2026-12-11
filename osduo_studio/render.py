@@ -256,6 +256,7 @@ def render_layout(template: str, ls: dict, *, enforce_html=False) -> str:
 		"ls": ls,
 		"login_form": Markup(FORM_TOKEN),
 		"ls_logo": partials.logo,
+		"ls_brand_header": partials.brand_header,
 		"ls_powered_by": partials.powered_by,
 		"ls_versions": partials.versions,
 		"ls_background": partials.background,
@@ -278,6 +279,27 @@ class Partials:
 		if not brand["logo"]:
 			return Markup("")
 		return Markup('<img class="{}" src="{}" alt="{}">').format(css_class, brand["logo"], brand["name"])
+
+	def brand_header(self) -> Markup:
+		"""Logo, name and optional tagline immediately before the sign-in form."""
+		brand = self.ls["brand"]
+		parts = []
+		if brand["logo"]:
+			# The visible name follows the image, so repeating it as alt text is unnecessary.
+			parts.append(
+				Markup(
+					'<div class="ls-signin-brand__logo"><img class="ls-logo" src="{}" alt=""></div>'
+				).format(brand["logo"])
+			)
+		if brand["name"]:
+			parts.append(Markup('<p class="ls-signin-brand__name">{}</p>').format(brand["name"]))
+		if brand["tagline"]:
+			parts.append(Markup('<p class="ls-signin-brand__tagline">{}</p>').format(brand["tagline"]))
+		return (
+			Markup('<header class="ls-signin-brand">{}</header>').format(Markup("").join(parts))
+			if parts
+			else Markup("")
+		)
 
 	def powered_by(self) -> Markup:
 		powered_by = self.ls["powered_by"]
@@ -347,6 +369,7 @@ def build_css(settings, layout, *, layout_css: str | None = None) -> str:
 		"--ls-accent": accent,
 		"--ls-on-primary": branding.readable_text_on(primary),
 		"--ls-radius": branding.RADIUS.get(settings.corner_radius, branding.RADIUS["Medium"]),
+		"--ls-logo-position": branding.LOGO_POSITIONS.get(settings.get("logo_position"), "center"),
 		"--ls-image-fit": image_fit,
 		"--ls-image-position": focal_point if image_fit == "cover" else "center",
 		"--ls-font": branding.FONTS.get(settings.font_family, branding.FONTS["Inter"]),

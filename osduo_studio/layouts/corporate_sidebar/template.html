@@ -1,10 +1,11 @@
 <div class="ls-root ls-sidebar" dir="{{ ls.dir }}" lang="{{ ls.lang }}">
 	<section class="ls-sidebar__panel">
-		<header class="ls-sidebar__brand">
-			{% if ls.brand.logo %}{{ ls_logo() }}{% endif %}
-			<p class="ls-sidebar__name">{{ ls.brand.name }}</p>
-		</header>
-		<div class="ls-sidebar__form">{{ ls_slot("above_form") }}{{ login_form }}{{ ls_slot("below_form") }}</div>
+		<div class="ls-sidebar__form">
+			{{ ls_slot("above_form") }}
+			{{ ls_brand_header() }}
+			{{ login_form }}
+			{{ ls_slot("below_form") }}
+		</div>
 		<footer class="ls-sidebar__footer">
 			<div class="ls-sidebar__versions-compact">{{ ls_versions() }}</div>
 			{{ ls_language_switcher() }}

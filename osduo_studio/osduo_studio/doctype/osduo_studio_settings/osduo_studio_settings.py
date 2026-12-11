@@ -20,6 +20,8 @@ class OSDuoStudioSettings(Document):
 		if self.powered_by_url and not branding.is_http_url(self.powered_by_url):
 			frappe.throw(_("Powered By URL must start with https:// or http://"))
 
+		if self.logo_position and self.logo_position not in branding.LOGO_POSITIONS:
+			frappe.throw(_("Choose a supported Logo Position."))
 		if self.image_fit and self.image_fit not in branding.IMAGE_FITS:
 			frappe.throw(_("Choose a supported Image Fit."))
 		if self.focal_point and self.focal_point not in branding.FOCAL_POINTS:

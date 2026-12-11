@@ -58,6 +58,7 @@ Call these instead of rebuilding common pieces; they already handle empty values
 | Call | Output |
 |---|---|
 | `{{ ls_logo() }}` | `<img class="ls-logo">`, or nothing when there is no logo. Optional argument: a CSS class |
+| `{{ ls_brand_header() }}` | The positioned logo, Brand Name, and optional Tagline. Place it directly before `{{ login_form }}` as Corporate Sidebar and Glass do. |
 | `{{ ls_background() }}` | The uploaded photo (centered cover), or the built-in SVG illustration tinted with your colors. Pass `configurable=true` to opt in to the site's Image Fit and Focal Point settings. |
 | `{{ ls_powered_by() }}` | The Powered by line, or nothing when it is turned off |
 | `{{ ls_versions() }}` | Version badges, or nothing when versions are hidden |
@@ -78,6 +79,12 @@ Set on `:root` from OSDuo Studio Settings, before the layout CSS:
 Also available inside `.ls-root`: `--ls-text`, `--ls-muted`, `--ls-border`, `--ls-surface`.
 
 CSS order on the page: brand variables → `layouts/base.css` → layout CSS → Settings **Custom CSS**.
+
+## Branding above the sign-in form
+
+In **OSDuo Studio Settings → Branding**, set **Brand Name**, **Tagline**, and **Logo Position**. Corporate Sidebar and Glass show them above the stock sign-in heading. **Left**, **Center** (default) and **Right** align the logo within the form area even on right-to-left pages. This does not align other artwork or brand elements. Custom templates can use `{{ ls_brand_header() }}` without changing the stock form.
+
+On existing sites, run `bench --site <site> migrate` after updating to add **Logo Position** and refresh the shipped templates. Published overrides keep their own templates.
 
 ## Configuring login artwork
 

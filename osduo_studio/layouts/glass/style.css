@@ -1,4 +1,4 @@
-/* Glass: frosted panel over the background. Headline above the panel on phones, beside it from 992px. */
+/* Glass: frosted panel over the background, with optional hero content alongside on desktop. */
 
 .ls-glass {
 	position: relative;
@@ -31,35 +31,16 @@
 }
 
 .ls-glass__hero {
-	display: contents;
-	color: var(--ls-on-primary);
-}
-.ls-glass__heading,
-.ls-glass__hero .ls-slot--hero {
+	display: none;
 	width: 100%;
 	min-inline-size: 0;
 	max-width: 440px;
+	color: var(--ls-on-primary);
 	overflow-wrap: anywhere;
 	text-align: center;
 }
-/* Move only the non-interactive brand text above the form on narrow screens. */
-.ls-glass__heading {
-	order: -1;
-}
-.ls-glass__title {
-	margin: 0;
-	font-size: 1.5rem;
-	font-weight: 700;
-	line-height: 1.15;
-	letter-spacing: -0.02em;
-	color: inherit;
-	text-shadow: 0 2px 24px rgba(15, 23, 42, 0.25);
-}
-.ls-glass__tagline {
-	margin: 0.5rem 0 0;
-	font-size: 0.9375rem;
-	line-height: 1.5;
-	opacity: 0.9;
+.ls-glass__hero:has(.ls-slot--hero) {
+	display: block;
 }
 .ls-glass__versions {
 	display: none;
@@ -83,13 +64,6 @@
 		background: var(--ls-surface);
 	}
 }
-.ls-glass__logo {
-	margin-block-end: 1.25rem;
-}
-.ls-glass__logo .ls-logo {
-	height: 36px;
-	max-width: 160px;
-}
 .ls-glass .page-card .form-control {
 	background-color: rgba(255, 255, 255, 0.9);
 }
@@ -112,9 +86,6 @@
 @media (min-width: 576px) {
 	.ls-glass__panel {
 		padding: 2.5rem;
-	}
-	.ls-glass__title {
-		font-size: 2rem;
 	}
 }
 
@@ -143,24 +114,8 @@
 	}
 	.ls-glass__hero {
 		display: block;
-		width: 100%;
-		min-inline-size: 0;
 		max-width: 560px;
-	}
-	.ls-glass__heading,
-	.ls-glass__hero .ls-slot--hero {
-		max-width: none;
 		text-align: start;
-	}
-	.ls-glass__title {
-		font-size: clamp(2.5rem, 3.6vw, 3.75rem);
-		line-height: 1.05;
-		letter-spacing: -0.03em;
-	}
-	.ls-glass__tagline {
-		margin-top: 1.25rem;
-		font-size: 1.125rem;
-		max-width: 30rem;
 	}
 	.ls-glass__versions {
 		display: block;

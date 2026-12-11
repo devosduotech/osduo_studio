@@ -1,7 +1,7 @@
 /*
  * OSDuo Studio base styles, shared by every layout.
  * Brand variables (--ls-primary, --ls-secondary, --ls-accent, --ls-on-primary,
- * --ls-radius, --ls-font, --ls-heading-font, --ls-image-fit, --ls-image-position)
+ * --ls-radius, --ls-font, --ls-heading-font, --ls-logo-position, --ls-image-fit, --ls-image-position)
  * are injected before this file.
  * Layout CSS comes after it.
  */
@@ -182,6 +182,28 @@ body:has(.ls-root) .page-footer {
 	height: 48px;
 	max-width: 200px;
 	object-fit: contain;
+}
+.ls-signin-brand {
+	width: 100%;
+	max-width: 400px;
+	margin: 0 auto 1rem;
+	overflow-wrap: anywhere;
+}
+.ls-signin-brand__logo {
+	margin-block-end: 0.75rem;
+	text-align: var(--ls-logo-position, center);
+}
+.ls-signin-brand__logo .ls-logo {
+	display: inline-block;
+	max-inline-size: min(100%, 200px);
+}
+.ls-signin-brand__name {
+	margin: 0;
+	font: 700 1.125rem/1.3 var(--ls-heading-font);
+}
+.ls-signin-brand__tagline {
+	margin: 0.25rem 0 0;
+	color: var(--ls-muted);
 }
 .ls-powered-by {
 	margin: 0;

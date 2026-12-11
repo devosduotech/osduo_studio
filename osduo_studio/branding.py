@@ -13,6 +13,7 @@ DEFAULT_COLORS = {
 }
 
 RADIUS = {"None": "0px", "Small": "6px", "Medium": "12px", "Large": "20px"}
+LOGO_POSITIONS = {"Left": "left", "Center": "center", "Right": "right"}
 IMAGE_FITS = {"Fill": "cover", "Show Full Image": "contain"}
 FOCAL_POINTS = {
 	"Center": "center",

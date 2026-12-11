@@ -36,6 +36,18 @@ class TestOSDuoStudioSettings(IntegrationTestCase):
 				self.assertEqual(df.default, default)
 				self.assertEqual(set(df.options.splitlines()), set(choices))
 
+	def test_logo_position_choices_and_default(self):
+		settings = self.get_settings()
+		field = settings.meta.get_field("logo_position")
+		self.assertEqual(field.default, "Center")
+		self.assertEqual(set(field.options.splitlines()), set(branding.LOGO_POSITIONS))
+		for value in (None, "Left", "Center", "Right"):
+			with self.subTest(value=value):
+				settings.logo_position = value
+				settings.validate()
+		settings.logo_position = "Start"
+		self.assertRaises(frappe.ValidationError, settings.validate)
+
 	def test_artwork_choices_allow_unset_and_supported_values(self):
 		settings = self.get_settings()
 		settings.image_fit = None

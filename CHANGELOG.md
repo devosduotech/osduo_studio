@@ -2,6 +2,10 @@
 
 All notable changes to OSDuo Studio are listed here.
 
+## Unreleased
+
+- Show the logo, Brand Name, and Tagline above the stock sign-in heading in Corporate Sidebar and Glass. Choose Left, Center, or Right for the sign-in logo under Branding.
+
 ## 1.0.0
 
 - Add site-wide Image Fit and Focal Point settings for Corporate Sidebar and Glass. Existing settings default to centered cover, and other layouts keep their current behavior.

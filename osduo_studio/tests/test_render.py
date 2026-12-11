@@ -1,6 +1,6 @@
 import frappe
 
-from osduo_studio import render
+from osduo_studio import branding, render
 from osduo_studio.layouts import get_standard_layout_names, sync_standard_layouts
 from osduo_studio.tests.utils import IntegrationTestCase
 
@@ -161,6 +161,36 @@ class TestLayouts(IntegrationTestCase):
 				css = render.build_css(settings, layout)
 				self.assertIn(f"--ls-image-fit:{css_fit};", css)
 				self.assertIn(f"--ls-image-position:{css_position};", css)
+
+	def test_signin_branding_precedes_stock_form_and_escapes_copy(self):
+		settings = frappe.get_single("OSDuo Studio Settings")
+		settings.brand_name = "Acme & Co"
+		settings.tagline = "People < Productivity"
+		settings.logo = None
+		for name in ("corporate_sidebar", "glass"):
+			with self.subTest(layout=name):
+				layout = frappe.get_doc("Login Layout", name)
+				page = render.build_page(settings, layout, stock_logo="/files/fallback.svg")
+				before = page["before"]
+				self.assertLess(before.index("/files/fallback.svg"), before.index("ls-signin-brand__name"))
+				self.assertLess(before.index("Acme &amp; Co"), before.index("ls-signin-brand__tagline"))
+				self.assertIn("People &lt; Productivity", before)
+				self.assertNotIn("ls-signin-brand", page["after"])
+
+				html = render.render_layout(
+					layout.template, render.build_layout_context(settings), enforce_html=True
+				)
+				self.assertNotIn("ls-signin-brand__logo", html)
+				self.assertIn("ls-signin-brand__tagline", html)
+				self.assertLess(html.index("ls-signin-brand__tagline"), html.index(render.FORM_TOKEN))
+
+	def test_signin_branding_uses_only_known_logo_positions(self):
+		settings = frappe.get_single("OSDuo Studio Settings")
+		layout = frappe.get_doc("Login Layout", "glass")
+		for option, expected in ((None, "center"), ("Invalid", "center"), *branding.LOGO_POSITIONS.items()):
+			with self.subTest(option=option):
+				settings.logo_position = option
+				self.assertIn(f"--ls-logo-position:{expected};", render.build_css(settings, layout))
 
 	def test_only_opted_in_layouts_restyle_uploaded_artwork(self):
 		settings = frappe.get_single("OSDuo Studio Settings")
