@@ -86,7 +86,7 @@ In **OSDuo Studio Settings → Branding**, set **Brand Name**, **Tagline**, and 
 
 On existing sites, run `bench --site <site> migrate` after updating to add **Logo Position** and refresh the shipped templates. Published overrides keep their own templates.
 
-Corporate Sidebar shows Brand Name and Tagline only above the sign-in heading, not over the artwork. The Brand Name uses a larger font than the sign-in heading.
+Corporate Sidebar and Glass use the same responsive Brand Name size, larger than the stock sign-in heading. Corporate Sidebar shows Brand Name and Tagline only above sign-in, not over the artwork.
 
 ## Retired Standard layouts
 

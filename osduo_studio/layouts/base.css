@@ -199,7 +199,7 @@ body:has(.ls-root) .page-footer {
 }
 .ls-signin-brand__name {
 	margin: 0;
-	font: 700 1.125rem/1.3 var(--ls-heading-font);
+	font: 700 clamp(2rem, 4vw, 2.5rem)/1.3 var(--ls-heading-font);
 }
 .ls-signin-brand__tagline {
 	margin: 0.25rem 0 0;
