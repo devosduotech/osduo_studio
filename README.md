@@ -119,7 +119,7 @@ On Frappe v16 this takes effect within a minute, because web workers cache the s
 
 ## Custom layouts at a glance
 
-A **Standard** layout can be edited in place: click **Customize this layout**, save a draft, preview it, then **Publish Draft**. The shipped version remains available for reset and upgrades do not overwrite your published changes. Use **Duplicate as Custom Layout** for an independent copy or to customize a plugin layout.
+A **Standard** layout can be edited in place: click **Customize Layout**, save a draft, preview it, then choose **Layout Actions → Publish Draft**. The shipped version remains available for reset and upgrades do not overwrite your published changes. Use **Duplicate as Custom Layout** for an independent copy or to customize a plugin layout.
 
 A layout is a Jinja template plus CSS. The only required piece is the stock login form:
 

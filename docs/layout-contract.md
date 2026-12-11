@@ -4,12 +4,12 @@ An OSDuo Studio layout is a Jinja template plus CSS. The built-in layouts in `os
 
 ## Editing a Standard layout in place
 
-1. Open a **Standard** Login Layout and click **Customize this layout**.
+1. Open a **Standard** Login Layout and click **Customize Layout** (or **Edit Draft** if you already started).
 2. Edit **Draft Template** and **Draft CSS**, then save the document. This does not affect the live login.
-3. Click **Preview Draft** to check the saved draft, including at 320 px. The preview uses a sample form.
-4. Click **Publish Draft**. If this layout is already active, the change goes live without changing the active layout in Settings.
+3. Choose **Preview → Saved Draft** to check the saved changes, including at 320 px. The preview uses a sample form. Choose **Preview → Live Layout** to compare against what visitors see.
+4. Choose **Layout Actions → Publish Draft**. If this layout is already active, the change goes live without changing the active layout in Settings.
 
-**Reset to Shipped** switches the live login back to the current shipped files without deleting the draft. **Restore Previous Revision** switches back to the previous live version (one revision). `bench migrate` updates shipped files without overwriting either the draft or the published customization.
+In **Layout Actions**, **Reset to Shipped** switches the live login back to the current shipped files without deleting the draft. **Restore Previous Revision** switches back to the previous live version (one revision). `bench migrate` updates shipped files without overwriting either the draft or the published customization.
 
 After publishing, check `/login` in a signed-out window, including forgot password and any enabled SSO options. The preview cannot prove that custom CSS leaves every real authentication screen usable. Use the previous revision, **Reset to Shipped**, or the site-config kill switch if the live form is unusable.
 

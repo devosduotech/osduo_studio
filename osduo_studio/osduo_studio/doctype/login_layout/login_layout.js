@@ -13,43 +13,11 @@ frappe.ui.form.on("Login Layout", {
 		if (frm.is_new()) return;
 
 		if (standard) {
-			frm.set_intro(
-				frm.doc.published_template
-					? __("A site override is live. Draft edits stay private.")
-					: __("The shipped version is live. You can customize it here."),
-				"blue"
-			);
-			frm.add_custom_button(__("Customize this layout"), async () => {
-				frm.toggle_display("section_draft", true);
-				if (!frm.doc.draft_template) {
-					await frm.set_value({
-						draft_template: frm.doc.published_template || frm.doc.template,
-						draft_css:
-							(frm.doc.published_template ? frm.doc.published_css : frm.doc.css) ||
-							"",
-					});
-				}
-				frm.scroll_to_field("draft_template");
-			});
-			if (frm.doc.draft_template) {
-				frm.add_custom_button(__("Preview Draft"), () => {
-					if (require_saved_layout(frm)) osduo_studio_preview(frm.doc.name, true);
-				});
-				frm.add_custom_button(__("Publish Draft"), () =>
-					change_layout_revision(frm, "publish", __("Publish this draft?"))
-				);
-			}
-			if (frm.doc.published_template) {
-				frm.add_custom_button(__("Reset to Shipped"), () =>
-					change_layout_revision(frm, "reset", __("Make the shipped version live?"))
-				);
-			}
-			if (frm.doc.can_rollback) {
-				frm.add_custom_button(__("Restore Previous Revision"), () =>
-					change_layout_revision(frm, "rollback", __("Restore the previous revision?"))
-				);
-			}
-		} else if (plugin) {
+			setup_standard_layout_actions(frm);
+			return;
+		}
+
+		if (plugin) {
 			frm.set_intro(
 				__("This layout is shipped by {0} and is read-only. Duplicate it to customize.", [
 					frm.doc.source_app,
@@ -62,6 +30,69 @@ frappe.ui.form.on("Login Layout", {
 		frm.add_custom_button(__("Duplicate as Custom Layout"), () => duplicate_layout(frm));
 	},
 });
+
+function setup_standard_layout_actions(frm) {
+	const hasOverride = Boolean(frm.doc.published_template);
+	const liveTemplate = hasOverride ? frm.doc.published_template : frm.doc.template;
+	const liveCss = (hasOverride ? frm.doc.published_css : frm.doc.css) || "";
+	const hasDraft = Boolean(frm.doc.draft_template);
+	const hasUnpublishedChanges =
+		hasDraft &&
+		(frm.doc.draft_template !== liveTemplate || (frm.doc.draft_css || "") !== liveCss);
+
+	frm.set_intro(
+		hasUnpublishedChanges
+			? __("Draft saved. Preview it before publishing; the live login is unchanged.")
+			: hasOverride
+			? __("Your customization is live.")
+			: __("The shipped layout is live."),
+		"blue"
+	);
+
+	frm.add_custom_button(hasDraft ? __("Edit Draft") : __("Customize Layout"), async () => {
+		frm.toggle_display("section_draft", true);
+		if (!frm.doc.draft_template) {
+			await frm.set_value({ draft_template: liveTemplate, draft_css: liveCss });
+		}
+		frm.scroll_to_field("draft_template");
+	});
+
+	const previewLive = () => osduo_studio_preview(frm.doc.name);
+	const actions = __("Layout Actions");
+	if (hasUnpublishedChanges) {
+		const preview = __("Preview");
+		frm.add_custom_button(
+			__("Saved Draft"),
+			() => {
+				if (require_saved_layout(frm)) osduo_studio_preview(frm.doc.name, true);
+			},
+			preview
+		);
+		frm.add_custom_button(__("Live Layout"), previewLive, preview);
+		frm.add_custom_button(
+			__("Publish Draft"),
+			() => change_layout_revision(frm, "publish", __("Publish this draft?")),
+			actions
+		);
+	} else {
+		frm.add_custom_button(__("Preview"), previewLive);
+	}
+	frm.add_custom_button(__("Duplicate as Custom Layout"), () => duplicate_layout(frm), actions);
+	if (hasOverride) {
+		frm.add_custom_button(
+			__("Reset to Shipped"),
+			() => change_layout_revision(frm, "reset", __("Make the shipped version live?")),
+			actions
+		);
+	}
+	if (frm.doc.can_rollback) {
+		frm.add_custom_button(
+			__("Restore Previous Revision"),
+			() => change_layout_revision(frm, "rollback", __("Restore the previous revision?")),
+			actions
+		);
+	}
+}
 
 function require_saved_layout(frm) {
 	if (!frm.is_dirty()) return true;
