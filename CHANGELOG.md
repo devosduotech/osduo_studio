@@ -2,6 +2,13 @@
 
 All notable changes to OSDuo Studio are listed here.
 
+## Unreleased — app version 0.2.0
+
+- Edit Standard layouts in place with saved drafts, draft preview, publishing, a reset to shipped files, and one previous live revision. Migrations preserve site overrides.
+- Add Service Portal, Editorial and High Contrast presets.
+- Validate Desk-authored HTML and login form placement on save and render. Existing Custom layouts that use unsupported markup fall back to stock login until corrected.
+- Add an opt-in Bench helper for Ace editor permissions and HTTP checks on native Nginx deployments.
+
 ## [v15.0.1] and [v16.0.1] — 2026-12-07
 
 First OSDuo Tech releases of OSDuo Studio for Frappe v15 and v16, respectively.

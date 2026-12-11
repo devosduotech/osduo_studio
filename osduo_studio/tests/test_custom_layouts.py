@@ -4,7 +4,13 @@ import os
 import frappe
 
 from osduo_studio import render
-from osduo_studio.osduo_studio.doctype.login_layout.login_layout import duplicate_layout
+from osduo_studio.layouts import get_standard_layout_names, sync_standard_layouts
+from osduo_studio.osduo_studio.doctype.login_layout.login_layout import (
+	DRAFT_FIELDS,
+	REVISION_FIELDS,
+	change_revision,
+	duplicate_layout,
+)
 from osduo_studio.tests.utils import IntegrationTestCase
 
 COPY = "test_custom_copy"
@@ -68,8 +74,13 @@ class TestCustomLayouts(IntegrationTestCase):
 			"render error": "{{ login_form }}{{ 1 / 0 }}",
 			"no form": "{# login_form #}<div></div>",
 			"form twice": "{{ login_form }}{{ login_form }}",
+			"form inside an attribute": '<div title="{{ login_form }}"></div>',
+			"form inside hidden content": "<div hidden>{{ login_form }}</div>",
+			"form inside a link": '<a href="/">{{ login_form }}</a>',
 			"error in optional branch": "{{ login_form }}{% if ls.versions %}{{ 1 / 0 }}{% endif %}",
 			"sandbox escape": "{{ login_form }}{{ ls.__class__ }}",
+			"script element": "{{ login_form }}<script>/* not allowed */</script>",
+			"inline handler": '{{ login_form }}<img src="/logo.png" onload="">',
 		}
 		for label, template in cases.items():
 			with self.subTest(label):
@@ -121,6 +132,7 @@ class TestPreviewPage(IntegrationTestCase):
 	def tearDown(self):
 		frappe.set_user("Administrator")
 		frappe.form_dict.pop("layout", None)
+		frappe.form_dict.pop("draft", None)
 
 	def test_guest_cannot_preview(self):
 		frappe.set_user("Guest")
@@ -148,3 +160,76 @@ class TestPreviewPage(IntegrationTestCase):
 			self.assertIn("division by zero", context.preview_error)
 		finally:
 			frappe.delete_doc("Login Layout", COPY, force=True)
+
+
+class TestStandardLayoutRevisions(IntegrationTestCase):
+	def setUp(self):
+		frappe.set_user("Administrator")
+		self.name = "split_hero"
+		self.layout = frappe.get_doc("Login Layout", self.name)
+		self.original = {field: self.layout.get(field) for field in DRAFT_FIELDS + REVISION_FIELDS}
+		self.settings = frappe.get_single("OSDuo Studio Settings")
+
+	def tearDown(self):
+		frappe.set_user("Administrator")
+		frappe.form_dict.pop("layout", None)
+		frappe.form_dict.pop("draft", None)
+		frappe.db.set_value("Login Layout", self.name, self.original)
+		frappe.clear_document_cache("Login Layout", self.name)
+
+	def draft(self, text="Site override", css=""):
+		self.layout.draft_template = f'<div class="ls-root">{text}{{{{ login_form }}}}</div>'
+		self.layout.draft_css = css
+		self.layout.save()
+
+	def action(self, action):
+		change_revision(self.name, action, str(self.layout.modified))
+		self.layout.reload()
+
+	def test_draft_preview_and_publish_are_separate_and_sync_preserves_them(self):
+		self.draft(css=".probe { color: red; }")
+		frappe.form_dict.update(layout=self.name, draft="1")
+		preview = load_preview_module().get_context(frappe._dict())
+		self.assertIn("Site override", preview.ls["before"])
+		self.assertNotIn("Site override", render.build_page(self.settings, self.layout)["before"])
+		self.action("publish")
+		sync_standard_layouts()
+		self.layout.reload()
+		page = render.build_page(self.settings, self.layout)
+		self.assertIn("Site override", page["before"])
+		self.assertIn(".probe { color: red; }", page["css"])
+		self.assertIn("ls-split", self.layout.template)
+		self.assertEqual(self.layout.draft_template, self.layout.published_template)
+
+	def test_reset_and_rollback_keep_one_previous_revision(self):
+		self.draft("First revision")
+		self.action("publish")
+		self.draft("Second revision")
+		self.action("publish")
+		self.action("rollback")
+		self.assertIn("First revision", self.layout.published_template)
+		self.action("reset")
+		self.assertFalse(self.layout.published_template)
+		self.action("rollback")
+		self.assertIn("First revision", self.layout.published_template)
+
+	def test_cannot_change_source_or_publish_with_normal_save(self):
+		self.layout.source = "Custom"
+		self.assertRaises(frappe.ValidationError, self.layout.save)
+		self.layout.reload()
+		self.layout.published_template = "{{ login_form }}"
+		self.assertRaises(frappe.ValidationError, self.layout.save)
+
+	def test_cannot_publish_stale_draft_or_publish_as_guest(self):
+		self.draft()
+		self.assertRaises(frappe.TimestampMismatchError, change_revision, self.name, "publish", "stale")
+		frappe.set_user("Guest")
+		self.assertRaises(
+			frappe.PermissionError, change_revision, self.name, "publish", str(self.layout.modified)
+		)
+
+	def test_customizing_each_shipped_layout_passes_the_html_policy(self):
+		for name in get_standard_layout_names():
+			with self.subTest(layout=name):
+				template, css = render.get_layout_content(frappe.get_doc("Login Layout", name))
+				render.validate_layout(template, css)

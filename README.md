@@ -30,11 +30,11 @@ OSDuo Studio replaces all of that with one installable app:
 
 | | |
 |---|---|
-| **Predefined layouts** | Split Hero, Centered Card, Glass, Minimal, Corporate Sidebar — mobile-first and responsive from 320 px up |
+| **Predefined layouts** | Split Hero, Centered Card, Glass, Minimal, Corporate Sidebar, Service Portal, Editorial, High Contrast — mobile-first and responsive from 320 px up |
 | **Branding** | Logo, brand name, tagline, background image, primary / secondary / accent colors, fonts, corner radius |
 | **Powered by** | Configurable text and URL, show or hide |
 | **App versions** | Optionally show Frappe / ERPNext / HRMS (or any installed app) versions — off by default |
-| **Live custom layouts** | Duplicate any layout and edit its HTML (Jinja) and CSS in Desk; changes are live on save |
+| **Editable layouts** | Customize a built-in layout in place with draft preview, publishing and rollback, or create an independent Custom layout |
 | **Layout contract** | Documented variables, partials and CSS custom properties; templates run in Frappe's Jinja sandbox and are checked on save |
 | **Languages** | Follows the visitor's browser language, with an optional on-page language switcher that remembers the choice; right-to-left languages mirror the layout. Indonesian translation included |
 | **Plugin API** | Other apps can add layouts, context data, page slots and assets through `hooks.py` — no changes to OSDuo Studio needed |
@@ -81,6 +81,8 @@ pilot -b your-bench install-app your-site.com osduo_studio
 
 Then open **OSDuo Studio** from the apps screen (or **OSDuo Studio Settings** in Desk), choose a layout and set your branding.
 
+Native Bench deployments using Nginx can run the [Ace asset check](docs/bench-ace.md) after installing/building dependencies. It addresses deployments where the Desk code editor is blank because Frappe's `ace.js` returns `404`.
+
 ### Updating
 
 ```bash
@@ -116,6 +118,8 @@ bench --site your-site.com set-config osduo_studio_disabled 1
 On Frappe v16 this takes effect within a minute, because web workers cache the site config for 60 seconds; run `bench restart` to apply it immediately. On v15 it applies on the next request.
 
 ## Custom layouts at a glance
+
+A **Standard** layout can be edited in place: click **Customize this layout**, save a draft, preview it, then **Publish Draft**. The shipped version remains available for reset and upgrades do not overwrite your published changes. Use **Duplicate as Custom Layout** for an independent copy or to customize a plugin layout.
 
 A layout is a Jinja template plus CSS. The only required piece is the stock login form:
 

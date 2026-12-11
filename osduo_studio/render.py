@@ -10,6 +10,7 @@ Any failure returns ``None`` and the page falls back to the stock login.
 
 import os
 from urllib.parse import urlencode
+from uuid import uuid4
 
 import frappe
 from frappe import _
@@ -19,8 +20,7 @@ from markupsafe import Markup, escape
 
 from osduo_studio import branding
 from osduo_studio.layouts import STANDARD_LAYOUTS_PATH
-
-FORM_TOKEN = "<!--osduo-studio:login-form-->"
+from osduo_studio.layouts.html_policy import FORM_TOKEN, check_layout_html
 
 MAX_TEMPLATE_SIZE = 100_000
 MAX_CSS_SIZE = 200_000
@@ -52,10 +52,23 @@ def get_page_context(context) -> dict | None:
 		return None
 
 
-def build_page(settings, layout, stock_logo: str | None = None) -> dict:
+def get_layout_content(layout, *, draft=False) -> tuple[str, str | None]:
+	if layout.source == "Standard":
+		if draft and layout.draft_template:
+			return layout.draft_template, layout.draft_css
+		if layout.published_template:
+			return layout.published_template, layout.published_css
+	return layout.template, layout.css
+
+
+def build_page(settings, layout, stock_logo: str | None = None, *, draft=False) -> dict:
 	"""Render ``layout`` with ``settings``. Raises on any error; callers decide how to fail."""
+	template, css = get_layout_content(layout, draft=draft)
+	editor_authored = layout.source == "Custom" or (
+		layout.source == "Standard" and (layout.published_template or (draft and layout.draft_template))
+	)
 	ls = build_layout_context(settings, stock_logo=stock_logo)
-	html = render_layout(layout.template, ls)
+	html = render_layout(template, ls, enforce_html=bool(editor_authored))
 	if html.count(FORM_TOKEN) != 1:
 		raise ValueError(_("The template must output {0} exactly once.").format("{{ login_form }}"))
 	before, after = html.split(FORM_TOKEN)
@@ -63,7 +76,7 @@ def build_page(settings, layout, stock_logo: str | None = None) -> dict:
 	return {
 		"before": Markup(before),
 		"after": Markup(after),
-		"css": Markup(build_css(settings, layout)),
+		"css": Markup(build_css(settings, layout, layout_css=css or "")),
 		"logo": ls["brand"]["logo"],
 		"assets": get_plugin_assets(),
 	}
@@ -88,7 +101,7 @@ def validate_layout(template: str, css: str | None) -> None:
 	settings.tagline = settings.tagline or "Tagline"
 	settings.show_versions = 1
 	try:
-		html = render_layout(template, build_layout_context(settings))
+		html = render_layout(template, build_layout_context(settings), enforce_html=True)
 	except TemplateSyntaxError as e:
 		frappe.throw(_("Template syntax error on line {0}: {1}").format(e.lineno, escape(e.message)))
 	except Exception as e:
@@ -221,7 +234,7 @@ def call_plugin_hook(path: str, *args):
 		return None
 
 
-def render_layout(template: str, ls: dict) -> str:
+def render_layout(template: str, ls: dict, *, enforce_html=False) -> str:
 	"""Render a layout in Frappe's Jinja sandbox.
 
 	Not ``frappe.render_template``: on error it calls ``frappe.throw`` with the
@@ -230,6 +243,14 @@ def render_layout(template: str, ls: dict) -> str:
 	if ".__" in template:
 		raise ValueError("Illegal template")
 
+	trusted_slots = {}
+	if enforce_html:
+		slots = {}
+		for name, html in ls["slots"].items():
+			token = f"<!--osduo-studio:slot-{uuid4().hex}-->"
+			slots[name] = Markup(token)
+			trusted_slots[token] = str(html)
+		ls = {**ls, "slots": slots}
 	partials = Partials(ls)
 	template_context = {
 		"ls": ls,
@@ -242,7 +263,8 @@ def render_layout(template: str, ls: dict) -> str:
 		"ls_language_switcher": partials.language_switcher,
 	}
 	with safe_render_flags():
-		return get_jenv().from_string(template).render(template_context)
+		html = get_jenv().from_string(template).render(template_context)
+	return check_layout_html(html, trusted_slots) if enforce_html else html
 
 
 class Partials:
@@ -312,7 +334,7 @@ class Partials:
 		return Markup(read_asset("background.svg"))
 
 
-def build_css(settings, layout) -> str:
+def build_css(settings, layout, *, layout_css: str | None = None) -> str:
 	primary = branding.normalize_hex(settings.primary_color, branding.DEFAULT_COLORS["primary"])
 	secondary = branding.normalize_hex(settings.secondary_color, branding.DEFAULT_COLORS["secondary"])
 	accent = branding.normalize_hex(settings.accent_color, branding.DEFAULT_COLORS["accent"])
@@ -329,7 +351,9 @@ def build_css(settings, layout) -> str:
 	}
 	root = ":root{" + "".join(f"{name}:{value};" for name, value in variables.items()) + "}"
 	# </ is rejected on save; dropping it here too keeps a hand-edited DB value from closing <style>
-	parts = [root, read_asset("base.css"), layout.css or "", settings.custom_css or ""]
+	if layout_css is None:
+		_, layout_css = get_layout_content(layout)
+	parts = [root, read_asset("base.css"), layout_css or "", settings.custom_css or ""]
 	return "\n".join(part.replace("</", "<\\/") for part in parts)
 
 

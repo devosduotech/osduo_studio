@@ -20,12 +20,19 @@ def get_context(context):
 		raise frappe.DoesNotExistError(_("Login Layout {0} not found").format(name))
 
 	layout = frappe.get_doc("Login Layout", name)
+	layout.check_permission("read")
+	draft = frappe.form_dict.get("draft") == "1"
+	if draft:
+		layout.check_permission("write")
+		if layout.source != "Standard" or not layout.draft_template:
+			raise frappe.DoesNotExistError(_("No saved draft for this layout."))
 	context.title = _("Preview: {0}").format(layout.title)
 	context.no_header = True
 	context.full_width = True
 	context.preview_layout = layout.name
+	context.preview_draft = draft
 	try:
-		context.ls = build_page(settings, layout, stock_logo=get_app_logo())
+		context.ls = build_page(settings, layout, stock_logo=get_app_logo(), draft=draft)
 	except Exception as e:
 		# Only System Managers reach this page, so the reason is shown instead of logged
 		context.ls = None

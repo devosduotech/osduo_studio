@@ -1,0 +1,14 @@
+<div class="ls-root ls-contrast" dir="{{ ls.dir }}" lang="{{ ls.lang }}">
+	<header class="ls-contrast__brand">
+		{{ ls_logo() }}
+		<h1>{{ ls.brand.name }}</h1>
+		{% if ls.brand.tagline %}<p>{{ ls.brand.tagline }}</p>{% endif %}
+		{{ ls_slot("hero") }}
+	</header>
+	<section class="ls-contrast__panel">
+		{{ ls_slot("above_form") }}{{ login_form }}{{ ls_slot("below_form") }}
+	</section>
+	<footer class="ls-contrast__footer">
+		{{ ls_language_switcher() }}{{ ls_versions() }}{{ ls_slot("footer") }}{{ ls_powered_by() }}
+	</footer>
+</div>

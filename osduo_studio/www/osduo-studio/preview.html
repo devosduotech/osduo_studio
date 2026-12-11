@@ -38,7 +38,7 @@
 {% endblock %}
 
 {% block page_content %}
-<div class="ls-preview-badge">{{ _("Preview: sample form") }}</div>
+<div class="ls-preview-badge">{{ _("Draft preview: sample form") if preview_draft else _("Preview: sample form") }}</div>
 {% if ls %}
 {{ ls.before }}{% include "osduo_studio/templates/includes/sample_login_form.html" %}{{ ls.after }}
 {% else %}

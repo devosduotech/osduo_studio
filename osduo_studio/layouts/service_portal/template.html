@@ -1,0 +1,21 @@
+<div class="ls-root ls-portal" dir="{{ ls.dir }}" lang="{{ ls.lang }}">
+	<header class="ls-portal__brand">
+		{{ ls_logo() }}
+		<h1>{{ ls.brand.name }}</h1>
+	</header>
+	<div class="ls-portal__grid">
+		<section class="ls-portal__form">
+			{{ ls_slot("above_form") }}{{ login_form }}{{ ls_slot("below_form") }}
+		</section>
+		{% if ls.brand.tagline or ls.slots.hero %}
+		<aside class="ls-portal__info">
+			<h2>{{ _("Portal information") }}</h2>
+			{% if ls.brand.tagline %}<p>{{ ls.brand.tagline }}</p>{% endif %}
+			{{ ls_slot("hero") }}
+		</aside>
+		{% endif %}
+	</div>
+	<footer class="ls-portal__footer">
+		{{ ls_language_switcher() }}{{ ls_versions() }}{{ ls_slot("footer") }}{{ ls_powered_by() }}
+	</footer>
+</div>

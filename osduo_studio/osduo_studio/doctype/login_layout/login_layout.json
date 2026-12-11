@@ -19,7 +19,15 @@
   "description",
   "section_template",
   "template",
-  "css"
+  "css",
+  "section_draft",
+  "draft_template",
+  "draft_css",
+  "published_template",
+  "published_css",
+  "previous_template",
+  "previous_css",
+  "can_rollback"
  ],
  "fields": [
   {
@@ -96,6 +104,65 @@
    "fieldtype": "Link",
    "label": "Based On",
    "options": "Login Layout",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_draft",
+   "fieldtype": "Section Break",
+   "label": "Draft Customization",
+   "hidden": 1
+  },
+  {
+   "description": "Save the draft, then preview before publishing. Draft changes do not affect the login page.",
+   "fieldname": "draft_template",
+   "fieldtype": "Code",
+   "label": "Draft Template",
+   "options": "Jinja"
+  },
+  {
+   "fieldname": "draft_css",
+   "fieldtype": "Code",
+   "label": "Draft CSS",
+   "options": "CSS"
+  },
+  {
+   "fieldname": "published_template",
+   "fieldtype": "Code",
+   "hidden": 1,
+   "label": "Published Template",
+   "options": "Jinja",
+   "read_only": 1
+  },
+  {
+   "fieldname": "published_css",
+   "fieldtype": "Code",
+   "hidden": 1,
+   "label": "Published CSS",
+   "options": "CSS",
+   "read_only": 1
+  },
+  {
+   "fieldname": "previous_template",
+   "fieldtype": "Code",
+   "hidden": 1,
+   "label": "Previous Template",
+   "options": "Jinja",
+   "read_only": 1
+  },
+  {
+   "fieldname": "previous_css",
+   "fieldtype": "Code",
+   "hidden": 1,
+   "label": "Previous CSS",
+   "options": "CSS",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "can_rollback",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "Has Previous Revision",
    "read_only": 1
   }
  ],

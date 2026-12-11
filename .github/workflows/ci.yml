@@ -127,3 +127,16 @@ jobs:
           bench --site test_site run-tests --app osduo_studio
         env:
           TYPE: server
+
+      - name: Smoke-test the guest login in Chromium
+        working-directory: /home/runner/frappe-bench
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+          bench --site test_site execute frappe.db.set_single_value --args '["OSDuo Studio Settings","active_layout","service_portal"]'
+          bench --site test_site execute frappe.db.set_single_value --args '["OSDuo Studio Settings","enabled",1]'
+          bench --site test_site serve --port 8000 --noreload > /tmp/osduo-login-server.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true; cat /tmp/osduo-login-server.log' EXIT
+          curl --retry 20 --retry-connrefused --retry-delay 1 --fail --silent --show-error --output /dev/null http://127.0.0.1:8000/login
+          python "$GITHUB_WORKSPACE/.github/scripts/login_browser_smoke.py"

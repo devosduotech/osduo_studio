@@ -1,23 +1,35 @@
 # Layout contract
 
-A OSDuo Studio layout is a Jinja template plus CSS. This page lists everything a template can use and the rules it must follow. The five built-in layouts in `osduo_studio/layouts/` follow the same contract and are good starting points.
+An OSDuo Studio layout is a Jinja template plus CSS. The built-in layouts in `osduo_studio/layouts/` are good starting points.
+
+## Editing a Standard layout in place
+
+1. Open a **Standard** Login Layout and click **Customize this layout**.
+2. Edit **Draft Template** and **Draft CSS**, then save the document. This does not affect the live login.
+3. Click **Preview Draft** to check the saved draft, including at 320 px. The preview uses a sample form.
+4. Click **Publish Draft**. If this layout is already active, the change goes live without changing the active layout in Settings.
+
+**Reset to Shipped** switches the live login back to the current shipped files without deleting the draft. **Restore Previous Revision** switches back to the previous live version (one revision). `bench migrate` updates shipped files without overwriting either the draft or the published customization.
+
+After publishing, check `/login` in a signed-out window, including forgot password and any enabled SSO options. The preview cannot prove that custom CSS leaves every real authentication screen usable. Use the previous revision, **Reset to Shipped**, or the site-config kill switch if the live form is unusable.
 
 ## Making a custom layout
 
 1. Open **Login Layout** in Desk, pick any layout and click **Duplicate as Custom Layout**.
 2. Edit **Template** and **CSS**, then save. Saving renders the template once with your current settings; any error is shown and the layout is not saved.
-3. Click **Preview** to see it at 1440, 768 and 375 px. The preview uses a sample form, because the real `/login` page redirects signed-in users away.
+3. Click **Preview** to see it at 1440, 768, 375 and 320 px. The preview uses a sample form, because the real `/login` page redirects signed-in users away.
 4. Select it as **Active Layout** in **OSDuo Studio Settings**. The change is live immediately: no `bench build`, no restart.
 
-Built-in (Standard) layouts and layouts shipped by other apps (Plugin) are read-only; duplicate them to customize.
+Plugin layouts remain read-only; duplicate them to customize. Duplicating a Standard layout copies its live version, not its draft.
 
 ## Rules
 
-- The template must output `{{ login_form }}` **exactly once**. That is where Frappe's own sign-in form goes, unchanged, so password, OTP/2FA, LDAP, social login, login with email link, forgot password and signup keep working.
+- The template must output `{{ login_form }}` **exactly once** in visible page content. Keep it inside a block container such as a `div` or `section`, not inside a link, attribute, comment, or hidden container. That is where Frappe adds its own sign-in form unchanged.
 - Templates run in Frappe's Jinja sandbox. Attribute names starting with `__` are refused.
 - Brand values in `ls` are already HTML-escaped. Print them as they are; do not add `| safe`.
 - CSS goes inside a `<style>` element and may not contain `</`.
-- JavaScript cannot be stored in a layout. It can only come from an installed app (see the plugin guide), so it goes through code review and deployment.
+- Desk-authored templates accept structural HTML, simple SVG shapes, and HTTP(S) or same-site links and image URLs. Executable markup, inline event handlers, embedded frames, and inline styles are rejected. Put styles in the CSS field; installed app hooks remain the trusted extension point for JavaScript.
+- The HTML policy also applies to existing Custom layouts when rendered. If one uses unsupported markup, the guest page falls back to stock login. Use Preview to see the validation error, then update the custom template before reactivating it.
 - Size limits: template 100 KB, CSS 200 KB.
 - If a layout ever fails at runtime, visitors get the stock Frappe login and an Error Log entry is written (at most once every 5 minutes).
 

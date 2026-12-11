@@ -5,7 +5,12 @@ from unittest.mock import patch
 import frappe
 
 from osduo_studio import api, render
-from osduo_studio.layouts import get_layout_sources, remove_app_layouts, sync_layouts
+from osduo_studio.layouts import (
+	get_layout_sources,
+	get_standard_layout_names,
+	remove_app_layouts,
+	sync_layouts,
+)
 from osduo_studio.tests.utils import IntegrationTestCase
 
 EXAMPLE_APP = "osduo_studio_plugin_example"
@@ -58,11 +63,20 @@ class TestPluginHooks(IntegrationTestCase):
 		self.assertIn("<b class='test-slot'>hello</b>", page["after"])
 		self.assertIn("ls-slot--below_form", page["after"])
 
+	def test_editor_authored_layout_can_use_trusted_slots(self):
+		self.layout.source = "Custom"
+		with fake_hooks(
+			osduo_studio_context=[f"{__name__}.add_extra"],
+			osduo_studio_slots={"below_form": [f"{__name__}.greeting_slot"]},
+		):
+			page = self.render_page()
+		self.assertIn("<b class='test-slot'>hello</b>", page["after"])
+
 	def test_every_standard_layout_offers_the_slots(self):
 		slots = {name: [f"{__name__}.greeting_slot"] for name in render.SLOT_NAMES}
 		with fake_hooks(osduo_studio_context=[f"{__name__}.add_extra"], osduo_studio_slots=slots):
 			ls = render.build_layout_context(self.settings)
-			for layout in ("split_hero", "centered_card", "glass", "minimal", "corporate_sidebar"):
+			for layout in get_standard_layout_names():
 				html = render.render_layout(frappe.get_doc("Login Layout", layout).template, ls)
 				for slot in render.SLOT_NAMES:
 					with self.subTest(layout=layout, slot=slot):
