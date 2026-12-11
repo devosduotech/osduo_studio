@@ -1,5 +1,6 @@
 import frappe
 
+from osduo_studio import branding
 from osduo_studio.tests.utils import IntegrationTestCase
 
 
@@ -23,6 +24,34 @@ class TestOSDuoStudioSettings(IntegrationTestCase):
 		settings = self.get_settings()
 		settings.powered_by_url = "javascript:alert(1)"
 		self.assertRaises(frappe.ValidationError, settings.save)
+
+	def test_artwork_selects_match_renderer_choices(self):
+		settings = self.get_settings()
+		for field, default, choices in (
+			("image_fit", "Fill", branding.IMAGE_FITS),
+			("focal_point", "Center", branding.FOCAL_POINTS),
+		):
+			with self.subTest(field=field):
+				df = settings.meta.get_field(field)
+				self.assertEqual(df.default, default)
+				self.assertEqual(set(df.options.splitlines()), set(choices))
+
+	def test_artwork_choices_allow_unset_and_supported_values(self):
+		settings = self.get_settings()
+		settings.image_fit = None
+		settings.focal_point = None
+		settings.validate()
+
+		settings.image_fit = "Show Full Image"
+		settings.focal_point = "Top"
+		settings.validate()
+
+	def test_rejects_invalid_artwork_choices(self):
+		for field, value in (("image_fit", "stretch"), ("focal_point", "20% 40%")):
+			with self.subTest(field=field):
+				settings = self.get_settings()
+				settings.set(field, value)
+				self.assertRaises(frappe.ValidationError, settings.validate)
 
 	def test_rejects_disabled_active_layout(self):
 		frappe.db.set_value("Login Layout", "split_hero", "enabled", 0)

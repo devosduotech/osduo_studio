@@ -13,6 +13,14 @@ DEFAULT_COLORS = {
 }
 
 RADIUS = {"None": "0px", "Small": "6px", "Medium": "12px", "Large": "20px"}
+IMAGE_FITS = {"Fill": "cover", "Show Full Image": "contain"}
+FOCAL_POINTS = {
+	"Center": "center",
+	"Top": "center top",
+	"Bottom": "center bottom",
+	"Left": "left center",
+	"Right": "right center",
+}
 
 SYSTEM_FONT_STACK = 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
 

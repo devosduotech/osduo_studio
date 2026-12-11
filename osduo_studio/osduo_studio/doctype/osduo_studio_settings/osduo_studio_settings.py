@@ -20,6 +20,11 @@ class OSDuoStudioSettings(Document):
 		if self.powered_by_url and not branding.is_http_url(self.powered_by_url):
 			frappe.throw(_("Powered By URL must start with https:// or http://"))
 
+		if self.image_fit and self.image_fit not in branding.IMAGE_FITS:
+			frappe.throw(_("Choose a supported Image Fit."))
+		if self.focal_point and self.focal_point not in branding.FOCAL_POINTS:
+			frappe.throw(_("Choose a supported Focal Point."))
+
 		check_css(self.custom_css, _("Custom CSS"))
 		if len(self.custom_css or "") > MAX_CSS_SIZE:
 			frappe.throw(_("Custom CSS is larger than {0} KB.").format(MAX_CSS_SIZE // 1000))

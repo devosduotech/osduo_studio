@@ -32,6 +32,7 @@ OSDuo Studio replaces all of that with one installable app:
 |---|---|
 | **Predefined layouts** | Split Hero, Centered Card, Glass, Minimal, Corporate Sidebar, Service Portal, Editorial, High Contrast — mobile-first and responsive from 320 px up |
 | **Branding** | Logo, brand name, tagline, background image, primary / secondary / accent colors, fonts, corner radius |
+| **Artwork controls** | Corporate Sidebar and Glass support centered or focal-point cropping and a full-image mode over the brand gradient |
 | **Powered by** | Configurable text and URL, show or hide |
 | **App versions** | Optionally show Frappe / ERPNext / HRMS (or any installed app) versions — off by default |
 | **Editable layouts** | Customize a built-in layout in place with draft preview, publishing and rollback, or create an independent Custom layout |
@@ -120,6 +121,8 @@ On Frappe v16 this takes effect within a minute, because web workers cache the s
 ## Custom layouts at a glance
 
 A **Standard** layout can be edited in place: click **Customize Layout**, save a draft, preview it, then choose **Layout Actions → Publish Draft**. The shipped version remains available for reset and upgrades do not overwrite your published changes. Use **Duplicate as Custom Layout** for an independent copy or to customize a plugin layout.
+
+For **Corporate Sidebar** or **Glass**, upload a **Background Image** under **OSDuo Studio Settings → Branding**. Use **Fill** with a focal point to crop the image, or **Show Full Image** to fit it without cropping. No upload is required. See [Configuring login artwork](docs/layout-contract.md#configuring-login-artwork) for layout breakpoints and custom template opt-in.
 
 A layout is a Jinja template plus CSS. The only required piece is the stock login form:
 

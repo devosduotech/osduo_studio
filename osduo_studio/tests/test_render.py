@@ -145,6 +145,49 @@ class TestLayouts(IntegrationTestCase):
 		settings.font_family = None
 		self.assertIn('--ls-font:"OSDuo Studio Inter"', render.build_css(settings, layout))
 
+	def test_artwork_fit_defaults_and_known_positions(self):
+		settings = frappe.get_single("OSDuo Studio Settings")
+		layout = frappe.get_doc("Login Layout", "glass")
+		for fit, focal, css_fit, css_position in (
+			(None, None, "cover", "center"),
+			("Invalid", "Invalid", "cover", "center"),
+			("Fill", "Top", "cover", "center top"),
+			("Fill", "Right", "cover", "right center"),
+			("Show Full Image", "Top", "contain", "center"),
+		):
+			with self.subTest(fit=fit, focal=focal):
+				settings.image_fit = fit
+				settings.focal_point = focal
+				css = render.build_css(settings, layout)
+				self.assertIn(f"--ls-image-fit:{css_fit};", css)
+				self.assertIn(f"--ls-image-position:{css_position};", css)
+
+	def test_only_opted_in_layouts_restyle_uploaded_artwork(self):
+		settings = frappe.get_single("OSDuo Studio Settings")
+		settings.background_image = "/files/test-artwork.png"
+		settings.image_fit = "Show Full Image"
+		settings.custom_css = ".ls-root { color: navy; }"
+		for name, configurable in (
+			("corporate_sidebar", True),
+			("glass", True),
+			("centered_card", False),
+			("split_hero", False),
+		):
+			with self.subTest(layout=name):
+				layout = frappe.get_doc("Login Layout", name)
+				page = render.build_page(settings, layout)
+				markup = page["before"] + page["after"]
+				self.assertIn("/files/test-artwork.png", markup)
+				self.assertEqual("ls-bg--configurable" in markup, configurable)
+				self.assertTrue(page["css"].endswith(settings.custom_css))
+
+				settings.background_image = None
+				page = render.build_page(settings, layout)
+				markup = page["before"] + page["after"]
+				self.assertIn("ls-bg--art", markup)
+				self.assertNotIn("ls-bg--photo", markup)
+				settings.background_image = "/files/test-artwork.png"
+
 	def test_sync_keeps_enabled_flag(self):
 		frappe.db.set_value("Login Layout", "split_hero", "enabled", 0)
 		sync_standard_layouts()

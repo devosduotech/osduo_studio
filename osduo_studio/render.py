@@ -326,10 +326,11 @@ class Partials:
 			return Markup("")
 		return Markup('<div class="ls-slot ls-slot--{}">{}</div>').format(name, html)
 
-	def background(self) -> Markup:
+	def background(self, configurable: bool = False) -> Markup:
 		if self.ls["brand"]["background"]:
-			return Markup('<img class="ls-bg ls-bg--photo" src="{}" alt="" aria-hidden="true">').format(
-				self.ls["brand"]["background"]
+			modifier = " ls-bg--configurable" if configurable else ""
+			return Markup('<img class="ls-bg ls-bg--photo{}" src="{}" alt="" aria-hidden="true">').format(
+				modifier, self.ls["brand"]["background"]
 			)
 		return Markup(read_asset("background.svg"))
 
@@ -338,12 +339,16 @@ def build_css(settings, layout, *, layout_css: str | None = None) -> str:
 	primary = branding.normalize_hex(settings.primary_color, branding.DEFAULT_COLORS["primary"])
 	secondary = branding.normalize_hex(settings.secondary_color, branding.DEFAULT_COLORS["secondary"])
 	accent = branding.normalize_hex(settings.accent_color, branding.DEFAULT_COLORS["accent"])
+	image_fit = branding.IMAGE_FITS.get(settings.get("image_fit"), "cover")
+	focal_point = branding.FOCAL_POINTS.get(settings.get("focal_point"), "center")
 	variables = {
 		"--ls-primary": primary,
 		"--ls-secondary": secondary,
 		"--ls-accent": accent,
 		"--ls-on-primary": branding.readable_text_on(primary),
 		"--ls-radius": branding.RADIUS.get(settings.corner_radius, branding.RADIUS["Medium"]),
+		"--ls-image-fit": image_fit,
+		"--ls-image-position": focal_point if image_fit == "cover" else "center",
 		"--ls-font": branding.FONTS.get(settings.font_family, branding.FONTS["Inter"]),
 		"--ls-heading-font": branding.HEADING_FONTS.get(
 			settings.heading_font, branding.HEADING_FONTS["Same as Font"]

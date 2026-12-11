@@ -1,7 +1,8 @@
 /*
  * OSDuo Studio base styles, shared by every layout.
  * Brand variables (--ls-primary, --ls-secondary, --ls-accent, --ls-on-primary,
- * --ls-radius, --ls-font, --ls-heading-font) are injected before this file.
+ * --ls-radius, --ls-font, --ls-heading-font, --ls-image-fit, --ls-image-position)
+ * are injected before this file.
  * Layout CSS comes after it.
  */
 
@@ -165,6 +166,10 @@ body:has(.ls-root) .page-footer {
 }
 .ls-bg--photo {
 	object-fit: cover;
+}
+.ls-bg--configurable {
+	object-fit: var(--ls-image-fit, cover);
+	object-position: var(--ls-image-position, center);
 }
 .ls-bg--art {
 	color: #ffffff;

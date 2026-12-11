@@ -1,4 +1,4 @@
-/* Corporate Sidebar: sign-in column + brand hero. Hero hidden below 768px, column fixed width from 992px. */
+/* Corporate Sidebar: sign-in column + brand hero. Hero hidden below 768px. */
 
 .ls-sidebar {
 	display: flex;
@@ -7,6 +7,7 @@
 
 .ls-sidebar__panel {
 	flex: 1;
+	min-inline-size: 0;
 	display: flex;
 	flex-direction: column;
 	gap: 2rem;
@@ -21,10 +22,12 @@
 }
 .ls-sidebar__brand .ls-logo {
 	height: 36px;
-	max-width: 150px;
+	max-inline-size: min(150px, 40%);
 }
 .ls-sidebar__name {
 	margin: 0;
+	min-inline-size: 0;
+	overflow-wrap: anywhere;
 	font-family: var(--ls-heading-font);
 	font-size: 1.0625rem;
 	font-weight: 700;
@@ -47,6 +50,7 @@
 
 .ls-sidebar__hero {
 	display: none;
+	min-inline-size: 0;
 	position: relative;
 	isolation: isolate;
 	overflow: hidden;
@@ -68,10 +72,10 @@
 	z-index: -2;
 }
 .ls-sidebar__hero-inner {
-	position: absolute;
-	inset-inline: 0;
-	inset-block-end: 0;
-	padding: 3rem;
+	/* Grow the panel with the content on short screens; otherwise sit at the bottom. */
+	margin-block-start: auto;
+	padding: clamp(1.5rem, 4vw, 3rem);
+	overflow-wrap: anywhere;
 }
 .ls-sidebar__eyebrow {
 	margin: 0 0 1rem;
@@ -98,7 +102,8 @@
 	.ls-sidebar__panel {
 		padding: 2.5rem 3rem 2rem;
 	}
-	.ls-sidebar__form .page-card {
+	.ls-sidebar__form .page-card,
+	.ls-sidebar__form > :is(.ls-slot--above_form, .ls-slot--below_form) {
 		margin-inline: 0;
 	}
 }
@@ -110,8 +115,9 @@
 		border-inline-end: 1px solid var(--ls-border);
 	}
 	.ls-sidebar__hero {
-		display: block;
+		display: flex;
 		flex: 1;
+		flex-direction: column;
 	}
 	.ls-sidebar__versions-compact {
 		display: none;

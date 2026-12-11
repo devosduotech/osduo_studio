@@ -1,12 +1,6 @@
 <div class="ls-root ls-glass" dir="{{ ls.dir }}" lang="{{ ls.lang }}">
-	<div class="ls-glass__backdrop">{{ ls_background() }}</div>
+	<div class="ls-glass__backdrop">{{ ls_background(configurable=true) }}</div>
 	<div class="ls-glass__grid">
-		<aside class="ls-glass__hero">
-			<h1 class="ls-glass__title">{{ ls.brand.name }}</h1>
-			{% if ls.brand.tagline %}<p class="ls-glass__tagline">{{ ls.brand.tagline }}</p>{% endif %}
-			{{ ls_slot("hero") }}
-			{% if ls.versions %}<div class="ls-glass__versions">{{ ls_versions() }}</div>{% endif %}
-		</aside>
 		<section class="ls-glass__panel">
 			{% if ls.brand.logo %}<div class="ls-glass__logo">{{ ls_logo() }}</div>{% endif %}
 			{{ ls_slot("above_form") }}
@@ -19,5 +13,13 @@
 				{{ ls_powered_by() }}
 			</footer>
 		</section>
+		<div class="ls-glass__hero">
+			<header class="ls-glass__heading">
+				<h1 class="ls-glass__title">{{ ls.brand.name }}</h1>
+				{% if ls.brand.tagline %}<p class="ls-glass__tagline">{{ ls.brand.tagline }}</p>{% endif %}
+			</header>
+			{{ ls_slot("hero") }}
+			{% if ls.versions %}<div class="ls-glass__versions">{{ ls_versions() }}</div>{% endif %}
+		</div>
 	</div>
 </div>

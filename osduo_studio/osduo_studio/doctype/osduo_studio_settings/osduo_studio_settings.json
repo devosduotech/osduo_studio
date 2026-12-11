@@ -14,6 +14,8 @@
   "column_break_branding",
   "logo",
   "background_image",
+  "image_fit",
+  "focal_point",
   "section_colors",
   "primary_color",
   "secondary_color",
@@ -85,6 +87,24 @@
    "fieldname": "background_image",
    "fieldtype": "Attach Image",
    "label": "Background Image"
+  },
+  {
+   "default": "Fill",
+   "depends_on": "background_image",
+   "description": "Used by Corporate Sidebar and Glass. Show Full Image keeps the entire image visible.",
+   "fieldname": "image_fit",
+   "fieldtype": "Select",
+   "label": "Image Fit",
+   "options": "Fill\nShow Full Image"
+  },
+  {
+   "default": "Center",
+   "depends_on": "eval:doc.background_image && doc.image_fit !== 'Show Full Image'",
+   "description": "Controls which part of the photo stays in view when Fill crops the edges.",
+   "fieldname": "focal_point",
+   "fieldtype": "Select",
+   "label": "Focal Point",
+   "options": "Center\nTop\nBottom\nLeft\nRight"
   },
   {
    "fieldname": "section_colors",

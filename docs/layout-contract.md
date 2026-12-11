@@ -58,7 +58,7 @@ Call these instead of rebuilding common pieces; they already handle empty values
 | Call | Output |
 |---|---|
 | `{{ ls_logo() }}` | `<img class="ls-logo">`, or nothing when there is no logo. Optional argument: a CSS class |
-| `{{ ls_background() }}` | The uploaded photo, or the built-in SVG illustration tinted with your colors |
+| `{{ ls_background() }}` | The uploaded photo (centered cover), or the built-in SVG illustration tinted with your colors. Pass `configurable=true` to opt in to the site's Image Fit and Focal Point settings. |
 | `{{ ls_powered_by() }}` | The Powered by line, or nothing when it is turned off |
 | `{{ ls_versions() }}` | Version badges, or nothing when versions are hidden |
 | `{{ ls_language_switcher() }}` | Language links, or nothing when the switcher is off |
@@ -78,6 +78,17 @@ Set on `:root` from OSDuo Studio Settings, before the layout CSS:
 Also available inside `.ls-root`: `--ls-text`, `--ls-muted`, `--ls-border`, `--ls-surface`.
 
 CSS order on the page: brand variables → `layouts/base.css` → layout CSS → Settings **Custom CSS**.
+
+## Configuring login artwork
+
+In **OSDuo Studio Settings → Branding**, upload a **Background Image**, then choose **Image Fit** for Corporate Sidebar or Glass:
+
+- **Fill** covers the panel. Choose **Center**, **Top**, **Bottom**, **Left**, or **Right** as the focal point. Left and right refer to the image, even on right-to-left pages.
+- **Show Full Image** centers the uncropped image with the brand gradient visible around it; the focal point does not apply.
+
+With no image, both layouts keep the built-in illustration. Corporate Sidebar hides the hero below 768 px; Glass hides only the uploaded photo below 992 px and keeps its brand gradient, title, and sign-in form. Existing custom templates remain unchanged unless they opt in via the background helper.
+
+After updating to 1.0.0, run `bench --site <site> migrate` to add the settings and refresh the shipped layouts. A site override or previously duplicated Custom layout retains its own template and styles; use the shipped version or opt in from that template to apply the new controls.
 
 ## Minimal example
 

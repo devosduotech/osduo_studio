@@ -15,19 +15,13 @@
 		radial-gradient(120% 90% at 85% 15%, var(--ls-accent) 0%, transparent 55%),
 		linear-gradient(150deg, var(--ls-primary) 0%, var(--ls-secondary) 100%);
 }
-.ls-glass__backdrop:has(.ls-bg--photo)::after {
-	content: "";
-	position: absolute;
-	inset: 0;
-	background: linear-gradient(
-		90deg,
-		color-mix(in srgb, var(--ls-primary) 55%, transparent) 0%,
-		color-mix(in srgb, var(--ls-secondary) 25%, transparent) 100%
-	);
+.ls-glass__backdrop .ls-bg--photo {
+	display: none;
 }
 
 .ls-glass__grid {
 	flex: 1;
+	min-inline-size: 0;
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -37,10 +31,20 @@
 }
 
 .ls-glass__hero {
-	width: 100%;
-	max-width: 440px;
+	display: contents;
 	color: var(--ls-on-primary);
+}
+.ls-glass__heading,
+.ls-glass__hero .ls-slot--hero {
+	width: 100%;
+	min-inline-size: 0;
+	max-width: 440px;
+	overflow-wrap: anywhere;
 	text-align: center;
+}
+/* Move only the non-interactive brand text above the form on narrow screens. */
+.ls-glass__heading {
+	order: -1;
 }
 .ls-glass__title {
 	margin: 0;
@@ -63,11 +67,12 @@
 
 .ls-glass__panel {
 	width: 100%;
+	min-inline-size: 0;
 	max-width: 440px;
 	padding: 1.75rem 1.5rem 1.5rem;
 	border: 1px solid rgba(255, 255, 255, 0.55);
 	border-radius: calc(var(--ls-radius) + 4px);
-	background: rgba(255, 255, 255, 0.78);
+	background: rgba(255, 255, 255, 0.94);
 	box-shadow: 0 24px 64px rgba(15, 23, 42, 0.25);
 	-webkit-backdrop-filter: blur(20px) saturate(150%);
 	backdrop-filter: blur(20px) saturate(150%);
@@ -114,8 +119,21 @@
 }
 
 @media (min-width: 992px) {
+	.ls-glass__backdrop .ls-bg--photo {
+		display: block;
+	}
+	.ls-glass__backdrop:has(.ls-bg--photo)::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(
+			90deg,
+			color-mix(in srgb, var(--ls-primary) 55%, transparent) 0%,
+			color-mix(in srgb, var(--ls-secondary) 25%, transparent) 100%
+		);
+	}
 	.ls-glass__grid {
-		flex-direction: row-reverse;
+		flex-direction: row;
 		justify-content: space-between;
 		gap: 4rem;
 		width: 100%;
@@ -124,7 +142,14 @@
 		padding: 3rem;
 	}
 	.ls-glass__hero {
+		display: block;
+		width: 100%;
+		min-inline-size: 0;
 		max-width: 560px;
+	}
+	.ls-glass__heading,
+	.ls-glass__hero .ls-slot--hero {
+		max-width: none;
 		text-align: start;
 	}
 	.ls-glass__title {
